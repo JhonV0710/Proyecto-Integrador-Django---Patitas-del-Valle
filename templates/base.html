@@ -418,6 +418,8 @@
 
     </style>
 
+    {% block extra_head %}{% endblock %}
+
 </head>
 
 <body>
@@ -519,7 +521,7 @@
 
                     <a
                         href="{% url 'lista_servicios' %}"
-                        class="enlace-menu {% if request.resolver_match.url_name == 'lista_servicios' %}activo{% endif %}"
+                        class="enlace-menu {% if request.resolver_match.url_name == 'lista_servicios' or request.resolver_match.url_name == 'agendar' %}activo{% endif %}"
                     >
 
                         <span class="icono-enlace" aria-hidden="true">
@@ -592,7 +594,6 @@
 
                         </a>
 
-                        <!-- NUEVO: MIS PEDIDOS -->
                         <a
                             href="{% url 'mis_pedidos' %}"
                             class="enlace-menu {% if request.resolver_match.url_name == 'mis_pedidos' or request.resolver_match.url_name == 'detalle_pedido' or request.resolver_match.url_name == 'confirmar_pedido' %}activo{% endif %}"
@@ -603,6 +604,20 @@
                             </span>
 
                             <span>Mis pedidos</span>
+
+                        </a>
+
+                        <!-- NUEVO: MIS CITAS -->
+                        <a
+                            href="{% url 'mis_citas' %}"
+                            class="enlace-menu {% if request.resolver_match.url_name == 'mis_citas' or request.resolver_match.url_name == 'cancelar_cita' %}activo{% endif %}"
+                        >
+
+                            <span class="icono-enlace" aria-hidden="true">
+                                📅
+                            </span>
+
+                            <span>Mis citas</span>
 
                         </a>
 

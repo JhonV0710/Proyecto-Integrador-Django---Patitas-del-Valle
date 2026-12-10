@@ -1,0 +1,354 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Agendar cita{% endblock %}
+
+{% block contenido %}
+
+<div class="container py-4">
+
+    <!-- Encabezado -->
+    <div class="mb-4">
+        <h1 class="h3 fw-bold">Agendar una cita</h1>
+        <p class="text-muted">
+            Complete los siguientes datos para solicitar su servicio.
+        </p>
+    </div>
+
+    <div class="row g-4">
+
+        <!-- Información del servicio -->
+        <div class="col-lg-5">
+
+            <div class="card border-0 shadow-sm h-100">
+
+                {% if servicio.imagen %}
+
+                    <img
+                        src="{{ servicio.imagen.url }}"
+                        class="card-img-top"
+                        alt="{{ servicio.nombre }}"
+                        style="height: 240px; object-fit: cover;"
+                    >
+
+                {% else %}
+
+                    <div
+                        class="d-flex align-items-center justify-content-center bg-light"
+                        style="height: 240px;"
+                    >
+                        <span class="display-1">🐾</span>
+                    </div>
+
+                {% endif %}
+
+                <div class="card-body">
+
+                    <span class="badge bg-warning text-dark mb-2">
+                        {{ servicio.get_tipo_display }}
+                    </span>
+
+                    <h2 class="h4 fw-bold">
+                        {{ servicio.nombre }}
+                    </h2>
+
+                    <p class="text-muted">
+                        {{ servicio.descripcion }}
+                    </p>
+
+                    <hr>
+
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Precio:</span>
+
+                        <strong>
+                            ${{ servicio.precio|floatformat:0 }}
+                        </strong>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <span class="text-muted">Duración:</span>
+
+                        <strong>
+                            {{ servicio.duracion_minutos }} minutos
+                        </strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Formulario de agendamiento -->
+        <div class="col-lg-7">
+
+            <div class="card border-0 shadow-sm">
+
+                <div class="card-body p-4">
+
+                    <h2 class="h5 fw-bold mb-4">
+                        Información de la cita
+                    </h2>
+
+                    <!-- Errores de validación -->
+                    {% if errores %}
+
+                        <div class="alert alert-danger" role="alert">
+
+                            <strong>
+                                No fue posible solicitar la cita:
+                            </strong>
+
+                            <ul class="mb-0 mt-2">
+
+                                {% for error in errores %}
+
+                                    <li>{{ error }}</li>
+
+                                {% endfor %}
+
+                            </ul>
+
+                        </div>
+
+                    {% endif %}
+
+                    <form method="POST">
+
+                        {% csrf_token %}
+
+                        <!-- Selección de mascota -->
+                        <div class="mb-3">
+
+                            <label for="mascota" class="form-label fw-semibold">
+                                Seleccione su mascota
+                            </label>
+
+                            <select
+                                class="form-select"
+                                id="mascota"
+                                name="mascota"
+                                required
+                            >
+
+                                <option value="">
+                                    -- Seleccione una mascota --
+                                </option>
+
+                                {% for mascota in mascotas %}
+
+                                    <option
+                                        value="{{ mascota.id }}"
+                                        {% if datos.mascota == mascota.id|stringformat:"s" %}
+                                            selected
+                                        {% endif %}
+                                    >
+                                        {{ mascota.nombre }} - {{ mascota.get_especie_display }}
+                                    </option>
+
+                                {% endfor %}
+
+                            </select>
+
+                            <div class="form-text">
+                                Solo puede agendar servicios para sus propias mascotas.
+                            </div>
+
+                        </div>
+
+                        <!-- Selección de fecha -->
+                        <div class="mb-3">
+
+                            <label for="fecha" class="form-label fw-semibold">
+                                Fecha de la cita
+                            </label>
+
+                            <input
+                                type="date"
+                                class="form-control"
+                                id="fecha"
+                                name="fecha"
+                                value="{{ datos.fecha }}"
+                                required
+                            >
+
+                            <div class="form-text">
+                                Puede seleccionar cualquier fecha.
+                                El sistema verificará que corresponda a un día de atención.
+                            </div>
+
+                        </div>
+
+                        <!-- Selección de hora -->
+                        <div class="mb-3">
+
+                            <label for="hora" class="form-label fw-semibold">
+                                Hora de la cita
+                            </label>
+
+                            <select
+                                class="form-select"
+                                id="hora"
+                                name="hora"
+                                required
+                            >
+
+                                <option value="">
+                                    -- Seleccione un horario --
+                                </option>
+
+                                <option value="08:00"
+                                    {% if datos.hora == "08:00" %}selected{% endif %}>
+                                    8:00 a. m.
+                                </option>
+
+                                <option value="08:30"
+                                    {% if datos.hora == "08:30" %}selected{% endif %}>
+                                    8:30 a. m.
+                                </option>
+
+                                <option value="09:00"
+                                    {% if datos.hora == "09:00" %}selected{% endif %}>
+                                    9:00 a. m.
+                                </option>
+
+                                <option value="09:30"
+                                    {% if datos.hora == "09:30" %}selected{% endif %}>
+                                    9:30 a. m.
+                                </option>
+
+                                <option value="10:00"
+                                    {% if datos.hora == "10:00" %}selected{% endif %}>
+                                    10:00 a. m.
+                                </option>
+
+                                <option value="10:30"
+                                    {% if datos.hora == "10:30" %}selected{% endif %}>
+                                    10:30 a. m.
+                                </option>
+
+                                <option value="11:00"
+                                    {% if datos.hora == "11:00" %}selected{% endif %}>
+                                    11:00 a. m.
+                                </option>
+
+                                <option value="11:30"
+                                    {% if datos.hora == "11:30" %}selected{% endif %}>
+                                    11:30 a. m.
+                                </option>
+
+                                <option value="12:00"
+                                    {% if datos.hora == "12:00" %}selected{% endif %}>
+                                    12:00 p. m.
+                                </option>
+
+                                <option value="12:30"
+                                    {% if datos.hora == "12:30" %}selected{% endif %}>
+                                    12:30 p. m.
+                                </option>
+
+                                <option value="13:00"
+                                    {% if datos.hora == "13:00" %}selected{% endif %}>
+                                    1:00 p. m.
+                                </option>
+
+                                <option value="13:30"
+                                    {% if datos.hora == "13:30" %}selected{% endif %}>
+                                    1:30 p. m.
+                                </option>
+
+                                <option value="14:00"
+                                    {% if datos.hora == "14:00" %}selected{% endif %}>
+                                    2:00 p. m.
+                                </option>
+
+                                <option value="14:30"
+                                    {% if datos.hora == "14:30" %}selected{% endif %}>
+                                    2:30 p. m.
+                                </option>
+
+                                <option value="15:00"
+                                    {% if datos.hora == "15:00" %}selected{% endif %}>
+                                    3:00 p. m.
+                                </option>
+
+                                <option value="15:30"
+                                    {% if datos.hora == "15:30" %}selected{% endif %}>
+                                    3:30 p. m.
+                                </option>
+
+                                <option value="16:00"
+                                    {% if datos.hora == "16:00" %}selected{% endif %}>
+                                    4:00 p. m.
+                                </option>
+
+                                <option value="16:30"
+                                    {% if datos.hora == "16:30" %}selected{% endif %}>
+                                    4:30 p. m.
+                                </option>
+
+                            </select>
+
+                            <div class="form-text">
+                                Horarios disponibles de lunes a sábado,
+                                desde las 8:00 a. m. hasta las 4:30 p. m.
+                                Los turnos comienzan en punto o y media.
+                            </div>
+
+                        </div>
+
+                        <!-- Observaciones -->
+                        <div class="mb-4">
+
+                            <label for="observaciones" class="form-label fw-semibold">
+                                Observaciones
+                            </label>
+
+                            <textarea
+                                class="form-control"
+                                id="observaciones"
+                                name="observaciones"
+                                rows="3"
+                                maxlength="200"
+                                placeholder="Escriba alguna información adicional sobre su mascota o el servicio..."
+                            >{{ datos.observaciones }}</textarea>
+
+                            <div class="form-text">
+                                Campo opcional. Máximo 200 caracteres.
+                            </div>
+
+                        </div>
+
+                        <!-- Botones -->
+                        <div class="d-flex flex-wrap gap-2">
+
+                            <button
+                                type="submit"
+                                class="btn btn-success"
+                            >
+                                <i class="bi bi-calendar-check"></i>
+                                Solicitar cita
+                            </button>
+
+                            <a
+                                href="{% url 'lista_servicios' %}"
+                                class="btn btn-outline-secondary"
+                            >
+                                Cancelar
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,116 +1,159 @@
-{% extends "base.html" %}
+{% extends 'base.html' %}
 
-{% block titulo %}Nuestros servicios{% endblock %}
+{% block titulo %}Servicios para mascotas{% endblock %}
 
 {% block contenido %}
 
-<section class="py-4 py-lg-5">
+<section class="container-fluid px-0">
 
-    <div class="container">
+    <header class="mb-4">
+        <span class="text-uppercase fw-bold small"
+              style="color: #e87924; letter-spacing: 1.5px;">
+            CUIDADO Y BIENESTAR
+        </span>
 
-        <!-- Encabezado -->
-        <div class="catalogo-encabezado mb-4">
+        <h1 class="fw-bold mt-2 mb-2">Nuestros servicios</h1>
 
-            <span class="etiqueta mb-2">
-                Cuidado y bienestar
-            </span>
+        <p class="text-secondary mb-0">
+            Encuentra el servicio que necesita tu mascota y solicita una cita.
+        </p>
+    </header>
 
-            <h1 class="h2 fw-bold">
-                Nuestros servicios
-            </h1>
+    <div class="row g-4">
 
-            <p class="text-muted mb-0">
-                Brindamos atención y cuidado para que tu mascota
-                siempre esté saludable y feliz.
-            </p>
+        {% for servicio in servicios %}
 
-        </div>
+            <div class="col-12 col-md-6 col-xl-4">
 
-        <div class="row g-4">
+                <article class="card border-0 shadow-sm rounded-4 h-100 overflow-hidden">
 
-            {% for servicio in servicios %}
+                    {% if servicio.imagen %}
 
-                <div class="col-md-6 col-lg-4">
+                        <img
+                            src="{{ servicio.imagen.url }}"
+                            alt="{{ servicio.nombre }}"
+                            class="card-img-top"
+                            style="height: 210px; object-fit: cover;"
+                        >
 
-                    <article class="card tarjeta-servicio h-100">
+                    {% else %}
 
-                        <!-- Imagen del servicio -->
-                        {% if servicio.imagen %}
-
-                            <img
-                                class="imagen-servicio"
-                                src="{{ servicio.imagen.url }}"
-                                alt="{{ servicio.nombre }}"
-                            >
-
-                        {% else %}
-
-                            <div class="imagen-servicio sin-imagen">
-                                <span>🐶</span>
-                            </div>
-
-                        {% endif %}
-
-                        <div class="card-body">
-
-                            <span class="etiqueta mb-2">
-                                {{ servicio.get_tipo_display }}
+                        <div
+                            class="d-flex align-items-center justify-content-center"
+                            style="height: 210px; background: #fff2e8;"
+                        >
+                            <span style="font-size: 4rem;" aria-hidden="true">
+                                🐾
                             </span>
-
-                            <h2 class="h5 fw-bold">
-                                {{ servicio.nombre }}
-                            </h2>
-
-                            <p class="text-muted">
-                                {{ servicio.descripcion }}
-                            </p>
-
-                            <p class="precio mb-2">
-                                ${{ servicio.precio|floatformat:0 }}
-                            </p>
-
-                            <p class="text-muted mb-0">
-                                Duración aproximada:
-                                {{ servicio.duracion_minutos }} minutos
-                            </p>
-
                         </div>
 
-                        <div class="card-footer">
+                    {% endif %}
 
-                            {# boton-agendar: se implementará en la fase 7 #}
+                    <div class="card-body p-4">
 
-                            <span class="text-muted small">
-                                Agenda próximamente disponible.
-                            </span>
+                        <span
+                            class="badge rounded-pill mb-3"
+                            style="background: #fff2e8; color: #c96117;"
+                        >
+                            {{ servicio.get_tipo_display }}
+                        </span>
 
-                        </div>
-
-                    </article>
-
-                </div>
-
-            {% empty %}
-
-                <div class="col-12">
-
-                    <div class="catalogo-vacio text-center p-5">
-
-                        <div class="icono-vacio">🐾</div>
-
-                        <h2 class="h5 fw-bold mt-3">
-                            No hay servicios disponibles
+                        <h2 class="h5 fw-bold">
+                            {{ servicio.nombre }}
                         </h2>
 
-                        <p class="text-muted mb-0">
-                            Próximamente encontrarás nuestros servicios aquí.
+                        <p class="text-secondary" style="line-height: 1.65;">
+                            {{ servicio.descripcion|default:"Un servicio pensado para el cuidado y bienestar de tu mascota." }}
                         </p>
+
+                        <div class="d-flex justify-content-between align-items-center gap-2 mt-4">
+
+                            <div>
+                                <strong class="d-block fs-5" style="color: #e87924;">
+                                    ${{ servicio.precio|floatformat:0 }}
+                                </strong>
+
+                                <small class="text-secondary">
+                                    {{ servicio.duracion_minutos }} minutos
+                                </small>
+                            </div>
+
+                            <a
+                                href="{% url 'agendar' servicio.id %}"
+                                class="btn text-white fw-bold"
+                                style="background: #e87924;"
+                            >
+                                Agendar cita
+                            </a>
+
+                        </div>
 
                     </div>
 
+                </article>
+
+            </div>
+
+        {% empty %}
+
+            <div class="col-12">
+
+                <div class="card border-0 shadow-sm rounded-4 p-5 text-center">
+
+                    <div style="font-size: 3rem;" class="mb-3">
+                        🐶
+                    </div>
+
+                    <h2 class="h5 fw-bold">
+                        Aún no hay servicios disponibles
+                    </h2>
+
+                    <p class="text-secondary mb-0">
+                        Estamos preparando nuevas opciones para el cuidado
+                        de tu mascota.
+                    </p>
+
                 </div>
 
-            {% endfor %}
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+    <div class="mt-5 p-4 rounded-4" style="background: #fff2e8;">
+
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+
+            <div>
+                <h2 class="h5 fw-bold mb-1">
+                    ¿Ya tienes una cita solicitada?
+                </h2>
+
+                <p class="text-secondary mb-0">
+                    Consulta tus horarios y el estado de tus solicitudes.
+                </p>
+            </div>
+
+            {% if user.is_authenticated %}
+
+                <a
+                    href="{% url 'mis_citas' %}"
+                    class="btn btn-outline-dark fw-semibold"
+                >
+                    Consultar mis citas
+                </a>
+
+            {% else %}
+
+                <a
+                    href="{% url 'login' %}"
+                    class="btn btn-outline-dark fw-semibold"
+                >
+                    Iniciar sesión
+                </a>
+
+            {% endif %}
 
         </div>
 

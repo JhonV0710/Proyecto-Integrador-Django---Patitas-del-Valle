@@ -1,0 +1,202 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Mis citas{% endblock %}
+
+{% block contenido %}
+
+<section class="container-fluid px-0">
+
+    <header class="d-flex justify-content-between align-items-start flex-wrap gap-3 mb-4">
+
+        <div>
+            <span class="text-uppercase fw-bold small"
+                  style="color: #e87924; letter-spacing: 1.5px;">
+                MI CUENTA
+            </span>
+
+            <h1 class="fw-bold mt-2 mb-2">Mis citas</h1>
+
+            <p class="text-secondary mb-0">
+                Consulta las solicitudes y el estado de tus servicios.
+            </p>
+        </div>
+
+        <a
+            href="{% url 'lista_servicios' %}"
+            class="btn text-white fw-bold"
+            style="background: #e87924;"
+        >
+            + Agendar servicio
+        </a>
+
+    </header>
+
+    {% if citas %}
+
+        <div class="card border-0 shadow-sm rounded-4">
+
+            <div class="card-body p-0">
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle mb-0">
+
+                        <thead class="table-light">
+                            <tr>
+                                <th class="px-4 py-3">Servicio</th>
+                                <th class="py-3">Mascota</th>
+                                <th class="py-3">Fecha y hora</th>
+                                <th class="py-3">Estado</th>
+                                <th class="py-3 text-end px-4">Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for cita in citas %}
+
+                                <tr>
+
+                                    <td class="px-4">
+                                        <strong class="d-block">
+                                            {{ cita.servicio.nombre }}
+                                        </strong>
+
+                                        <small class="text-secondary">
+                                            {{ cita.servicio.get_tipo_display }}
+                                        </small>
+                                    </td>
+
+                                    <td>
+                                        <strong>
+                                            {{ cita.mascota.nombre }}
+                                        </strong>
+                                    </td>
+
+                                    <td>
+                                        {{ cita.fecha_hora|date:"d/m/Y" }}
+                                        <br>
+                                        <small class="text-secondary">
+                                            {{ cita.fecha_hora|date:"H:i" }}
+                                        </small>
+                                    </td>
+
+                                    <td>
+
+                                        {% if cita.estado == 'SOLICITADA' %}
+
+                                            <span class="badge bg-warning text-dark">
+                                                {{ cita.get_estado_display }}
+                                            </span>
+
+                                        {% elif cita.estado == 'CONFIRMADA' %}
+
+                                            <span class="badge bg-primary">
+                                                {{ cita.get_estado_display }}
+                                            </span>
+
+                                        {% elif cita.estado == 'REALIZADA' %}
+
+                                            <span class="badge bg-success">
+                                                {{ cita.get_estado_display }}
+                                            </span>
+
+                                        {% elif cita.estado == 'CANCELADA' %}
+
+                                            <span class="badge bg-danger">
+                                                {{ cita.get_estado_display }}
+                                            </span>
+
+                                        {% else %}
+
+                                            <span class="badge bg-secondary">
+                                                {{ cita.get_estado_display }}
+                                            </span>
+
+                                        {% endif %}
+
+                                    </td>
+
+                                    <td class="text-end px-4">
+
+                                        {% if cita.estado == 'SOLICITADA' or cita.estado == 'CONFIRMADA' %}
+
+                                            <form
+                                                method="post"
+                                                action="{% url 'cancelar_cita' cita.id %}"
+                                            >
+
+                                                {% csrf_token %}
+
+                                                <button
+                                                    type="submit"
+                                                    class="btn btn-sm btn-outline-danger"
+                                                >
+                                                    Cancelar
+                                                </button>
+
+                                            </form>
+
+                                        {% else %}
+
+                                            <span class="text-secondary small">
+                                                Sin acciones
+                                            </span>
+
+                                        {% endif %}
+
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <p class="small text-secondary mt-3">
+            Las citas solicitadas están pendientes de confirmación.
+            Puedes cancelar las citas solicitadas o confirmadas.
+        </p>
+
+    {% else %}
+
+        <div class="card border-0 shadow-sm rounded-4 text-center p-5">
+
+            <div class="mb-3" style="font-size: 3rem;">
+                📅
+            </div>
+
+            <h2 class="h4 fw-bold">
+                Todavía no tienes citas
+            </h2>
+
+            <p class="text-secondary mx-auto" style="max-width: 430px;">
+                Cuando solicites un servicio para tu mascota,
+                podrás consultar aquí la fecha, el horario y el estado.
+            </p>
+
+            <div>
+                <a
+                    href="{% url 'lista_servicios' %}"
+                    class="btn text-white fw-bold px-4 py-2"
+                    style="background: #e87924;"
+                >
+                    Explorar servicios
+                </a>
+            </div>
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}
