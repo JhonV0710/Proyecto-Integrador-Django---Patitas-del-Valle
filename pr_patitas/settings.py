@@ -155,3 +155,9 @@ MEDIA_ROOT = BASE_DIR / "media"
 
 # Claves primarias predeterminadas
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+# Configuración de autenticación y sesiones
+LOGIN_URL = "/usuarios/login/"
+
+# Duración de la sesión: 7 días
+SESSION_COOKIE_AGE = 60 * 60 * 24 * 7

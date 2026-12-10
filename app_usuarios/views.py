@@ -13,6 +13,10 @@ from django.shortcuts import redirect, render
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
 from django.views.decorators.cache import never_cache
+from django.contrib.auth.decorators import login_required
+
+from .models import Mascota, Perfil
+from .permisos import crear_roles
 
 from .models import Perfil
 
@@ -132,6 +136,9 @@ def registro(request):
                         barrio=datos["barrio"],
                     )
 
+                    cliente, _=crear_roles()
+                    usuario.groups.add(cliente)
+
             except IntegrityError:
                 errores.append(
                     "No fue posible crear la cuenta porque alguno de "
@@ -215,6 +222,127 @@ def iniciar_sesion(request):
         },
     )
 
+@never_cache
+@login_required
+def perfil(request):
+    """
+    Muestra la información del usuario autenticado
+    y únicamente sus propias mascotas.
+    """
+
+    perfil_cliente, _ = Perfil.objects.get_or_create(
+        usuario=request.user
+    )
+
+    mascotas = Mascota.objects.filter(
+        propietario=request.user
+    )
+
+    return render(
+        request,
+        "app_usuarios/perfil.html",
+        {
+            "perfil": perfil_cliente,
+            "mascotas": mascotas,
+        }
+    )
+
+@never_cache
+@login_required
+def nueva_mascota(request):
+    """
+    Permite al usuario autenticado registrar una mascota.
+    """
+
+    errores = []
+
+    datos = {
+        "nombre": "",
+        "especie": Mascota.ESPECIES[0][0],
+        "raza": "",
+        "edad_anios": "1",
+    }
+
+    if request.method == "POST":
+
+        datos = {
+            campo: request.POST.get(campo, "").strip()
+            for campo in (
+                "nombre",
+                "especie",
+                "raza",
+                "edad_anios",
+            )
+        }
+
+        especies_validas = [
+            codigo for codigo, nombre in Mascota.ESPECIES
+        ]
+
+        # Validar nombre
+        if not datos["nombre"]:
+            errores.append(
+                "El nombre de la mascota es obligatorio."
+            )
+        elif len(datos["nombre"]) > 60:
+            errores.append(
+                "El nombre no puede superar los 60 caracteres."
+            )
+
+        # Validar especie
+        if datos["especie"] not in especies_validas:
+            errores.append(
+                "Seleccione una especie válida."
+            )
+
+        # Validar raza
+        if len(datos["raza"]) > 60:
+            errores.append(
+                "La raza no puede superar los 60 caracteres."
+            )
+
+        # Validar edad
+        edad = None
+
+        if not datos["edad_anios"].isdigit():
+            errores.append(
+                "La edad debe ser un número entero entre 0 y 40."
+            )
+        else:
+            edad = int(datos["edad_anios"])
+
+            if edad > 40:
+                errores.append(
+                    "La edad debe estar entre 0 y 40 años."
+                )
+
+        # Registrar mascota si no existen errores
+        if not errores:
+
+            Mascota.objects.create(
+                propietario=request.user,
+                nombre=datos["nombre"],
+                especie=datos["especie"],
+                raza=datos["raza"],
+                edad_anios=edad,
+            )
+
+            messages.success(
+                request,
+                f"{datos['nombre']} fue registrado(a) correctamente."
+            )
+
+            return redirect("perfil")
+
+    return render(
+        request,
+        "app_usuarios/mascota_form.html",
+        {
+            "errores": errores,
+            "datos": datos,
+            "especies": Mascota.ESPECIES,
+        }
+    )
 
 @require_POST
 def cerrar_sesion(request):

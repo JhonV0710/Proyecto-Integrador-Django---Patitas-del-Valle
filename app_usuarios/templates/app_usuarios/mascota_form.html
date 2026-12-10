@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+
+{% block titulo %}Registrar mascota{% endblock %}
+
+{% block contenido %}
+
+<section class="py-4 py-lg-5">
+
+    <div class="container">
+
+        <div class="row justify-content-center">
+
+            <div class="col-md-8 col-lg-6">
+
+                <div class="tarjeta-auth p-4 p-md-5">
+
+                    <h1 class="h3 fw-bold mb-2">
+                        Registrar una mascota
+                    </h1>
+
+                    <p class="text-muted mb-4">
+                        Completa la información de tu compañero.
+                    </p>
+
+                    {% include "incluidos/errores.html" %}
+
+                    <form method="post" autocomplete="off">
+
+                        {% csrf_token %}
+
+                        <!-- Nombre -->
+                        <div class="mb-3">
+
+                            <label
+                                class="form-label"
+                                for="nombre"
+                            >
+                                Nombre de la mascota
+                            </label>
+
+                            <input
+                                class="form-control"
+                                type="text"
+                                id="nombre"
+                                name="nombre"
+                                maxlength="60"
+                                value="{{ datos.nombre }}"
+                                placeholder="Ej. Max"
+                                required
+                            >
+
+                        </div>
+
+                        <!-- Especie -->
+                        <div class="mb-3">
+
+                            <label
+                                class="form-label"
+                                for="especie"
+                            >
+                                Especie
+                            </label>
+
+                            <select
+                                class="form-select"
+                                id="especie"
+                                name="especie"
+                                required
+                            >
+
+                                {% for codigo, nombre in especies %}
+
+                                    <option
+                                        value="{{ codigo }}"
+                                        {% if datos.especie == codigo %}
+                                            selected
+                                        {% endif %}
+                                    >
+                                        {{ nombre }}
+                                    </option>
+
+                                {% endfor %}
+
+                            </select>
+
+                        </div>
+
+                        <!-- Raza -->
+                        <div class="mb-3">
+
+                            <label
+                                class="form-label"
+                                for="raza"
+                            >
+                                Raza
+                            </label>
+
+                            <input
+                                class="form-control"
+                                type="text"
+                                id="raza"
+                                name="raza"
+                                maxlength="60"
+                                value="{{ datos.raza }}"
+                                placeholder="Ej. Labrador"
+                            >
+
+                            <div class="form-text">
+                                Este campo es opcional.
+                            </div>
+
+                        </div>
+
+                        <!-- Edad -->
+                        <div class="mb-4">
+
+                            <label
+                                class="form-label"
+                                for="edad_anios"
+                            >
+                                Edad en años
+                            </label>
+
+                            <input
+                                class="form-control"
+                                type="number"
+                                id="edad_anios"
+                                name="edad_anios"
+                                min="0"
+                                max="40"
+                                step="1"
+                                value="{{ datos.edad_anios }}"
+                                required
+                            >
+
+                        </div>
+
+                        <div class="d-flex flex-wrap gap-2">
+
+                            <button
+                                class="btn boton-principal"
+                                type="submit"
+                            >
+                                Guardar mascota
+                            </button>
+
+                            <a
+                                class="btn btn-outline-secondary"
+                                href="{% url 'perfil' %}"
+                            >
+                                Cancelar
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
