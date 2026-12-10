@@ -1,0 +1,813 @@
+
+/* =====================================================
+   PATITAS DEL VALLE
+   Hoja principal de estilos
+   Identidad visual: naranja, blanco y tonos cálidos
+   ===================================================== */
+
+
+/* 1. Variables de diseño */
+
+:root {
+    --naranja-principal: #C65C28;
+    --naranja-secundario: #E88749;
+    --naranja-claro: #F6B681;
+    --naranja-palido: #FFF0E3;
+    --naranja-fondo: #FFFAF6;
+
+    --blanco: #FFFFFF;
+    --fondo: #FFFFFF;
+
+    --texto: #3D3028;
+    --texto-secundario: #81736B;
+
+    --borde: #F0E5DC;
+
+    --sombra: 0 10px 30px rgba(125, 75, 43, 0.08);
+
+    --radio-grande: 24px;
+    --radio-medio: 16px;
+}
+
+
+/* 2. Estilos generales */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+
+    margin: 0;
+
+    background-color: var(--fondo);
+    color: var(--texto);
+
+    font-family:
+        "Segoe UI",
+        Roboto,
+        Helvetica,
+        Arial,
+        sans-serif;
+}
+
+.contenido-principal {
+    flex: 1;
+}
+
+a {
+    text-decoration: none;
+}
+
+
+/* 3. Barra de navegación */
+
+.barra-patitas {
+    background-color: var(--naranja-principal);
+    padding: 15px 0;
+
+    box-shadow: 0 3px 15px rgba(125, 75, 43, 0.10);
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    color: var(--blanco);
+    font-size: 1.3rem;
+    font-weight: 750;
+    letter-spacing: -0.4px;
+}
+
+.navbar-brand:hover {
+    color: var(--naranja-palido);
+}
+
+.marca-icono {
+    font-size: 1.5rem;
+}
+
+.barra-patitas .nav-link {
+    color: rgba(255, 255, 255, 0.92);
+
+    font-size: 0.95rem;
+    font-weight: 500;
+
+    padding: 10px 15px !important;
+
+    transition: color 0.2s ease;
+}
+
+.barra-patitas .nav-link:hover {
+    color: #FFE0C8;
+}
+
+
+/* 4. Presentación principal */
+
+.seccion-hero {
+    padding: 75px 0 85px;
+
+    background:
+        radial-gradient(
+            circle at 85% 20%,
+            rgba(232, 135, 73, 0.13),
+            transparent 28%
+        ),
+        linear-gradient(
+            135deg,
+            #FFFFFF 0%,
+            #FFFAF6 100%
+        );
+
+    overflow: hidden;
+}
+
+.hero-contenido {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+
+    align-items: center;
+    gap: 65px;
+}
+
+.hero-texto {
+    max-width: 620px;
+}
+
+.etiqueta-hero {
+    display: inline-block;
+
+    background-color: var(--naranja-palido);
+    color: #99451D;
+
+    border: 1px solid rgba(232, 135, 73, 0.3);
+    border-radius: 50px;
+
+    padding: 9px 16px;
+    margin-bottom: 23px;
+
+    font-size: 0.88rem;
+    font-weight: 650;
+}
+
+.hero-texto h1 {
+    color: var(--texto);
+
+    font-size: clamp(2.5rem, 5vw, 4.2rem);
+    font-weight: 800;
+
+    line-height: 1.12;
+    letter-spacing: -2px;
+
+    margin-bottom: 22px;
+}
+
+.hero-texto h1 span {
+    color: var(--naranja-principal);
+}
+
+.hero-descripcion {
+    max-width: 540px;
+
+    color: var(--texto-secundario);
+
+    font-size: 1.1rem;
+    line-height: 1.8;
+
+    margin-bottom: 30px;
+}
+
+.hero-botones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+
+    gap: 13px;
+}
+
+.boton-principal,
+.boton-secundario {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    min-height: 49px;
+    padding: 12px 21px;
+
+    border-radius: 10px;
+
+    font-size: 0.95rem;
+    font-weight: 650;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.boton-principal {
+    background-color: var(--naranja-principal);
+    color: var(--blanco);
+}
+
+.boton-principal:hover {
+    background-color: #A9481D;
+    color: var(--blanco);
+
+    transform: translateY(-2px);
+    box-shadow: var(--sombra);
+}
+
+.boton-secundario {
+    background-color: var(--naranja-palido);
+    color: #99451D;
+
+    border: 1px solid #F4D5BB;
+}
+
+.boton-secundario:hover {
+    background-color: #F9DFC9;
+    color: #754323;
+
+    transform: translateY(-2px);
+}
+
+.hero-nota {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    color: var(--texto-secundario);
+
+    margin-top: 30px;
+    font-size: 0.9rem;
+}
+
+
+/* 5. Elemento visual de presentación */
+
+.hero-visual {
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 420px;
+}
+
+.hero-circulo {
+    position: absolute;
+
+    width: 390px;
+    height: 390px;
+
+    border-radius: 50%;
+
+    background: linear-gradient(
+        140deg,
+        #F6B681,
+        #FFF0E3
+    );
+
+    opacity: 0.8;
+}
+
+.hero-tarjeta {
+    position: relative;
+    z-index: 1;
+
+    width: min(100%, 390px);
+
+    padding: 35px 30px;
+
+    background-color: var(--blanco);
+    border: 1px solid #F7EDE5;
+
+    border-radius: var(--radio-grande);
+
+    box-shadow: 0 20px 60px rgba(125, 75, 43, 0.13);
+
+    text-align: center;
+}
+
+.hero-icono-principal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 115px;
+    height: 115px;
+
+    margin: 0 auto 20px;
+
+    background-color: var(--naranja-palido);
+    border-radius: 50%;
+
+    font-size: 4.3rem;
+}
+
+.hero-tarjeta-etiqueta {
+    color: var(--naranja-principal);
+
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+
+    letter-spacing: 1px;
+}
+
+.hero-tarjeta h2 {
+    color: var(--texto);
+
+    margin: 12px 0 25px;
+
+    font-size: 1.5rem;
+    font-weight: 750;
+    line-height: 1.35;
+}
+
+.hero-mini-tarjetas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.hero-mini-tarjeta {
+    padding: 13px 5px;
+
+    background-color: var(--naranja-fondo);
+    border-radius: 13px;
+}
+
+.hero-mini-tarjeta span {
+    font-size: 1.7rem;
+}
+
+.hero-mini-tarjeta p {
+    margin: 7px 0 0;
+
+    color: var(--texto-secundario);
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.hero-decoracion {
+    position: absolute;
+    z-index: 2;
+
+    top: 35px;
+    right: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 65px;
+    height: 65px;
+
+    background-color: var(--naranja-principal);
+    color: var(--blanco);
+
+    border: 6px solid var(--blanco);
+    border-radius: 50%;
+
+    font-size: 1.7rem;
+
+    transform: rotate(-15deg);
+}
+
+
+/* 6. Encabezados de secciones */
+
+.seccion-beneficios,
+.seccion-servicios {
+    padding: 85px 0;
+}
+
+.encabezado-seccion {
+    max-width: 650px;
+
+    margin: 0 auto 45px;
+
+    text-align: center;
+}
+
+.subtitulo-seccion {
+    display: inline-block;
+
+    margin-bottom: 12px;
+
+    color: var(--naranja-principal);
+
+    font-size: 0.85rem;
+    font-weight: 750;
+
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.encabezado-seccion h2 {
+    color: var(--texto);
+
+    font-size: clamp(1.9rem, 4vw, 2.7rem);
+    font-weight: 800;
+
+    line-height: 1.2;
+    letter-spacing: -1px;
+
+    margin-bottom: 15px;
+}
+
+.encabezado-seccion h2 span {
+    color: var(--naranja-principal);
+}
+
+.encabezado-seccion p {
+    color: var(--texto-secundario);
+
+    font-size: 1rem;
+    line-height: 1.8;
+
+    margin: 0;
+}
+
+
+/* 7. Tarjetas de beneficios */
+
+.beneficios-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 23px;
+}
+
+.beneficio-card {
+    padding: 30px 26px;
+
+    background-color: var(--blanco);
+
+    border: 1px solid var(--borde);
+    border-radius: var(--radio-medio);
+
+    box-shadow: 0 5px 20px rgba(125, 75, 43, 0.035);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.beneficio-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--sombra);
+}
+
+.beneficio-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 58px;
+    height: 58px;
+
+    margin-bottom: 22px;
+
+    border-radius: 16px;
+    font-size: 1.8rem;
+}
+
+.icono-naranja,
+.icono-verde {
+    background-color: var(--naranja-palido);
+}
+
+.beneficio-card h3 {
+    color: var(--texto);
+
+    font-size: 1.15rem;
+    font-weight: 750;
+
+    margin-bottom: 12px;
+}
+
+.beneficio-card p {
+    color: var(--texto-secundario);
+
+    font-size: 0.94rem;
+    line-height: 1.75;
+
+    margin: 0;
+}
+
+
+/* 8. Sección de servicios */
+
+.seccion-servicios {
+    background-color: var(--naranja-fondo);
+}
+
+.servicios-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 23px;
+}
+
+.servicio-card {
+    padding: 32px 28px;
+
+    background-color: var(--blanco);
+
+    border: 1px solid var(--borde);
+    border-radius: var(--radio-medio);
+
+    box-shadow: 0 5px 20px rgba(125, 75, 43, 0.035);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.servicio-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--sombra);
+}
+
+.servicio-destacado {
+    border-top: 4px solid var(--naranja-secundario);
+}
+
+.servicio-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 65px;
+    height: 65px;
+
+    margin-bottom: 22px;
+
+    background-color: var(--naranja-palido);
+    border-radius: 18px;
+
+    font-size: 2rem;
+}
+
+.servicio-card h3 {
+    color: var(--texto);
+
+    font-size: 1.25rem;
+    font-weight: 750;
+
+    margin-bottom: 13px;
+}
+
+.servicio-card p {
+    color: var(--texto-secundario);
+
+    line-height: 1.75;
+    font-size: 0.94rem;
+
+    margin-bottom: 22px;
+}
+
+.servicio-etiqueta {
+    display: inline-block;
+
+    padding: 7px 12px;
+
+    background-color: var(--naranja-palido);
+    color: #99451D;
+
+    border-radius: 50px;
+
+    font-size: 0.78rem;
+    font-weight: 650;
+}
+
+
+/* 9. Invitación final */
+
+.seccion-invitacion {
+    padding: 65px 0;
+}
+
+.invitacion-contenido {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 30px;
+
+    padding: 45px 55px;
+
+    background: linear-gradient(
+        110deg,
+        #FFF0E3,
+        #FCE4D0
+    );
+
+    border: 1px solid #F4DDCA;
+    border-radius: var(--radio-grande);
+}
+
+.invitacion-etiqueta {
+    color: #99451D;
+
+    font-size: 0.8rem;
+    font-weight: 750;
+
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.invitacion-contenido h2 {
+    max-width: 620px;
+
+    color: var(--texto);
+
+    margin: 12px 0;
+
+    font-size: clamp(1.7rem, 3vw, 2.4rem);
+    font-weight: 800;
+}
+
+.invitacion-contenido p {
+    color: #79675A;
+
+    margin: 0;
+    line-height: 1.7;
+}
+
+.invitacion-icono {
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 115px;
+    height: 115px;
+
+    background-color: rgba(255, 255, 255, 0.7);
+    border-radius: 50%;
+
+    font-size: 3.5rem;
+}
+
+
+/* 10. Pie de página */
+
+.pie-patitas {
+    background-color: var(--naranja-principal);
+    color: rgba(255, 255, 255, 0.92);
+
+    padding: 30px 0;
+}
+
+.pie-marca {
+    color: var(--blanco);
+
+    font-size: 1.15rem;
+    font-weight: 750;
+}
+
+.pie-marca:hover {
+    color: #FFE0C8;
+}
+
+.pie-contenido {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+}
+
+.pie-contenido p {
+    margin: 8px 0 0;
+
+    font-size: 0.85rem;
+}
+
+.pie-derechos {
+    font-size: 0.85rem;
+    text-align: right;
+}
+
+
+/* 11. Diseño adaptable */
+
+@media (max-width: 991px) {
+
+    .hero-contenido {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .hero-texto {
+        max-width: 720px;
+    }
+
+    .hero-visual {
+        min-height: 390px;
+    }
+
+    .beneficios-grid,
+    .servicios-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .beneficio-card:last-child,
+    .servicio-card:last-child {
+        grid-column: 1 / -1;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .seccion-hero {
+        padding: 55px 0;
+    }
+
+    .hero-texto h1 {
+        font-size: 2.55rem;
+        letter-spacing: -1.2px;
+    }
+
+    .hero-descripcion {
+        font-size: 1rem;
+    }
+
+    .hero-botones {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .boton-principal,
+    .boton-secundario {
+        width: 100%;
+    }
+
+    .hero-visual {
+        min-height: 370px;
+    }
+
+    .hero-circulo {
+        width: 310px;
+        height: 310px;
+    }
+
+    .hero-tarjeta {
+        padding: 27px 20px;
+    }
+
+    .hero-decoracion {
+        right: 0;
+        top: 10px;
+    }
+
+    .seccion-beneficios,
+    .seccion-servicios {
+        padding: 60px 0;
+    }
+
+    .beneficios-grid,
+    .servicios-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .beneficio-card:last-child,
+    .servicio-card:last-child {
+        grid-column: auto;
+    }
+
+    .invitacion-contenido {
+        padding: 30px 24px;
+    }
+
+    .invitacion-icono {
+        display: none;
+    }
+
+    .pie-contenido {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .pie-derechos {
+        text-align: left;
+    }
+
+}

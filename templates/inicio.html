@@ -1,0 +1,304 @@
+
+{% extends 'base.html' %}
+
+{% block titulo %}Inicio{% endblock %}
+
+{% block contenido %}
+
+<!-- Presentación principal -->
+<section class="seccion-hero">
+
+    <div class="container">
+
+        <div class="hero-contenido">
+
+            <div class="hero-texto">
+
+                <span class="etiqueta-hero">
+                    🐾 Bienvenidos a Patitas del Valle
+                </span>
+
+                <h1>
+                    Todo para tu mascota,
+                    <span>con amor y cuidado.</span>
+                </h1>
+
+                <p class="hero-descripcion">
+                    Encuentra productos, accesorios y servicios
+                    pensados para cuidar el bienestar de tu mejor amigo.
+                    Estamos contigo en cada etapa de su vida.
+                </p>
+
+                <div class="hero-botones">
+
+                    <a href="#servicios" class="boton-principal">
+                        Conoce nuestros servicios
+                        <span aria-hidden="true">→</span>
+                    </a>
+
+                    <a href="#beneficios" class="boton-secundario">
+                        Conócenos
+                    </a>
+
+                </div>
+
+                <div class="hero-nota">
+                    <span>📍</span>
+                    Hecho con cariño en Cali, Colombia.
+                </div>
+
+            </div>
+
+            <!-- Elemento visual decorativo -->
+            <div class="hero-visual" aria-hidden="true">
+
+                <div class="hero-circulo"></div>
+
+                <div class="hero-tarjeta">
+
+                    <div class="hero-icono-principal">
+                        🐶
+                    </div>
+
+                    <span class="hero-tarjeta-etiqueta">
+                        Un mundo de bienestar
+                    </span>
+
+                    <h2>
+                        Su felicidad también es la nuestra.
+                    </h2>
+
+                    <div class="hero-mini-tarjetas">
+
+                        <div class="hero-mini-tarjeta">
+                            <span>🦴</span>
+                            <p>Productos</p>
+                        </div>
+
+                        <div class="hero-mini-tarjeta">
+                            <span>✂️</span>
+                            <p>Peluquería</p>
+                        </div>
+
+                        <div class="hero-mini-tarjeta">
+                            <span>🩺</span>
+                            <p>Veterinaria</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="hero-decoracion">
+                    🐾
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Beneficios -->
+<section class="seccion-beneficios" id="beneficios">
+
+    <div class="container">
+
+        <div class="encabezado-seccion">
+
+            <span class="subtitulo-seccion">
+                ¿Por qué elegirnos?
+            </span>
+
+            <h2>
+                Todo lo que necesitan,
+                <span>en un solo lugar.</span>
+            </h2>
+
+            <p>
+                Queremos hacer más fácil el cuidado de tus mascotas,
+                reuniendo productos y servicios en una sola plataforma.
+            </p>
+
+        </div>
+
+        <div class="beneficios-grid">
+
+            <article class="beneficio-card">
+
+                <div class="beneficio-icono icono-verde">
+                    🛍️
+                </div>
+
+                <h3>Productos para mascotas</h3>
+
+                <p>
+                    Alimentos, accesorios y artículos
+                    para acompañar a tu mascota.
+                </p>
+
+            </article>
+
+            <article class="beneficio-card">
+
+                <div class="beneficio-icono icono-naranja">
+                    ❤️
+                </div>
+
+                <h3>Cuidado y bienestar</h3>
+
+                <p>
+                    Servicios pensados para brindar
+                    atención y bienestar a tus compañeros.
+                </p>
+
+            </article>
+
+            <article class="beneficio-card">
+
+                <div class="beneficio-icono icono-verde">
+                    📅
+                </div>
+
+                <h3>Agenda de servicios</h3>
+
+                <p>
+                    Organiza las visitas y actividades
+                    de cuidado de tus mascotas.
+                </p>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Servicios -->
+<section class="seccion-servicios" id="servicios">
+
+    <div class="container">
+
+        <div class="encabezado-seccion">
+
+            <span class="subtitulo-seccion">
+                Nuestros servicios
+            </span>
+
+            <h2>
+                Cuidado para cada
+                <span>etapa de su vida.</span>
+            </h2>
+
+            <p>
+                Diferentes opciones para acompañar
+                a tu mascota en su día a día.
+            </p>
+
+        </div>
+
+        <div class="servicios-grid">
+
+            <article class="servicio-card">
+
+                <div class="servicio-icono">
+                    ✂️
+                </div>
+
+                <h3>Peluquería</h3>
+
+                <p>
+                    Cuidado, higiene y estética
+                    para que tu mascota luzca genial.
+                </p>
+
+                <span class="servicio-etiqueta">
+                    Cuidado estético
+                </span>
+
+            </article>
+
+            <article class="servicio-card servicio-destacado">
+
+                <div class="servicio-icono">
+                    🩺
+                </div>
+
+                <h3>Veterinaria</h3>
+
+                <p>
+                    Atención orientada al bienestar
+                    y cuidado de la salud animal.
+                </p>
+
+                <span class="servicio-etiqueta">
+                    Bienestar animal
+                </span>
+
+            </article>
+
+            <article class="servicio-card">
+
+                <div class="servicio-icono">
+                    🐕
+                </div>
+
+                <h3>Paseos</h3>
+
+                <p>
+                    Actividad y diversión para que
+                    tu mascota disfrute cada recorrido.
+                </p>
+
+                <span class="servicio-etiqueta">
+                    Actividad y recreación
+                </span>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Invitación final -->
+<section class="seccion-invitacion">
+
+    <div class="container">
+
+        <div class="invitacion-contenido">
+
+            <div>
+                <span class="invitacion-etiqueta">
+                    Patitas del Valle · Cali
+                </span>
+
+                <h2>
+                    Porque ellos merecen
+                    lo mejor de nosotros.
+                </h2>
+
+                <p>
+                    Estamos construyendo un espacio para
+                    hacer más sencillo el cuidado de tu mascota.
+                </p>
+            </div>
+
+            <div class="invitacion-icono" aria-hidden="true">
+                🐾
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
