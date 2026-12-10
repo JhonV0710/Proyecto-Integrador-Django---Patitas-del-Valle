@@ -1,126 +1,281 @@
-{% extends "base.html" %}
+{% extends 'base.html' %}
 
-{% block titulo %}{{ producto.nombre }}{% endblock %}
+{% block titulo %}
+    {{ producto.nombre }}
+{% endblock %}
 
 {% block contenido %}
 
-<section class="py-4 py-lg-5">
+<div class="container-fluid px-0">
 
-    <div class="container">
+    <!-- NAVEGACIÓN -->
+    <nav aria-label="Navegación de ubicación" class="mb-4">
 
-        <!-- Navegación de regreso -->
-        <div class="mb-4">
+        <ol class="breadcrumb">
 
-            <a
-                class="enlace-auth"
-                href="{% url 'lista_productos' %}"
-            >
-                ← Volver al catálogo
-            </a>
+            <li class="breadcrumb-item">
+                <a href="{% url 'inicio' %}" class="text-decoration-none">
+                    Inicio
+                </a>
+            </li>
 
-        </div>
+            <li class="breadcrumb-item">
+                <a href="{% url 'lista_productos' %}" class="text-decoration-none">
+                    Productos
+                </a>
+            </li>
 
-        <div class="row g-4 g-lg-5 align-items-center">
+            <li class="breadcrumb-item active" aria-current="page">
+                {{ producto.nombre }}
+            </li>
 
-            <!-- Imagen -->
-            <div class="col-md-6">
+        </ol>
 
-                <div class="detalle-producto-imagen">
+    </nav>
 
-                    {% if producto.imagen %}
+    <!-- DETALLE DEL PRODUCTO -->
+    <section class="row g-4 g-lg-5 align-items-start">
 
-                        <img
-                            src="{{ producto.imagen.url }}"
-                            alt="{{ producto.nombre }}"
-                            class="img-fluid"
-                        >
+        <!-- IMAGEN -->
+        <div class="col-12 col-lg-6">
 
-                    {% else %}
+            <div class="bg-white border rounded-4 p-3 p-md-4 shadow-sm">
 
-                        <div class="sin-imagen">
-                            <span>🐾</span>
-                            <small>Imagen no disponible</small>
-                        </div>
+                {% if producto.imagen %}
 
-                    {% endif %}
+                    <img
+                        src="{{ producto.imagen.url }}"
+                        alt="{{ producto.nombre }}"
+                        class="img-fluid w-100 rounded-3"
+                        style="max-height: 480px; object-fit: contain;"
+                    >
 
-                </div>
+                {% else %}
+
+                    <div
+                        class="d-flex flex-column justify-content-center align-items-center rounded-3"
+                        style="
+                            min-height: 350px;
+                            background: #fff2e8;
+                            color: #e87924;
+                        "
+                    >
+
+                        <span style="font-size: 5rem;" aria-hidden="true">
+                            🐾
+                        </span>
+
+                        <p class="mt-3 mb-0 fw-semibold">
+                            Imagen del producto próximamente
+                        </p>
+
+                    </div>
+
+                {% endif %}
 
             </div>
 
-            <!-- Información -->
-            <div class="col-md-6">
+        </div>
 
-                <span class="etiqueta mb-3">
+        <!-- INFORMACIÓN -->
+        <div class="col-12 col-lg-6">
+
+            <div class="bg-white border rounded-4 p-4 shadow-sm">
+
+                <!-- CATEGORÍA -->
+                <span
+                    class="badge rounded-pill mb-3"
+                    style="
+                        background: #fff2e8;
+                        color: #c96117;
+                        padding: 8px 13px;
+                    "
+                >
                     {{ producto.categoria.nombre }}
                 </span>
 
-                <h1 class="h2 fw-bold mb-3">
+                <!-- NOMBRE -->
+                <h1 class="fw-bold mb-3" style="color: #292929;">
                     {{ producto.nombre }}
                 </h1>
 
-                <p class="precio precio-detalle mb-3">
-                    ${{ producto.precio|floatformat:0 }}
-                </p>
+                <!-- PRECIO -->
+                <div class="mb-4">
 
-                <div class="descripcion-producto mb-4">
+                    <span class="d-block text-secondary small mb-1">
+                        Precio
+                    </span>
 
-                    <h2 class="h5 fw-bold">
-                        Descripción
+                    <strong
+                        class="fs-2"
+                        style="color: #e87924;"
+                    >
+                        ${{ producto.precio|floatformat:0 }}
+                    </strong>
+
+                </div>
+
+                <hr class="my-4">
+
+                <!-- DESCRIPCIÓN -->
+                <div class="mb-4">
+
+                    <h2 class="h5 fw-bold mb-3">
+                        Descripción del producto
                     </h2>
 
-                    <p>
-                        {{ producto.descripcion|default:"No hay una descripción disponible para este producto." }}
+                    <p class="text-secondary mb-0" style="line-height: 1.8;">
+                        {{ producto.descripcion|default:"Este producto todavía no cuenta con una descripción."|linebreaksbr }}
                     </p>
 
                 </div>
 
-                <!-- Disponibilidad -->
+                <hr class="my-4">
+
+                <!-- DISPONIBILIDAD -->
                 <div class="mb-4">
 
-                    {% if producto.stock > 0 %}
+                    <h2 class="h6 fw-bold mb-3">
+                        Disponibilidad
+                    </h2>
 
-                        <p class="estado-disponible mb-2">
-                            Producto disponible
+                    {% if producto.disponible and producto.stock > 0 %}
+
+                        <div class="d-flex align-items-center gap-2">
+
+                            <span
+                                class="rounded-circle"
+                                style="
+                                    width: 10px;
+                                    height: 10px;
+                                    background: #28a745;
+                                "
+                            ></span>
+
+                            <span class="text-success fw-semibold">
+                                Disponible
+                            </span>
+
+                        </div>
+
+                        <p class="texto-stock mb-0 mt-2">
+                            {{ producto.stock }} unidad(es) disponibles
                         </p>
-
-                        <p class="text-muted">
-                            Unidades disponibles: {{ producto.stock }}
-                        </p>
-
-                        {% if producto.stock < 5 %}
-
-                            <p class="aviso-stock">
-                                ¡Quedan pocas unidades!
-                            </p>
-
-                        {% endif %}
 
                     {% else %}
 
-                        <p class="estado-agotado mb-0">
-                            Producto agotado por el momento.
+                        <div class="d-flex align-items-center gap-2">
+
+                            <span
+                                class="rounded-circle"
+                                style="
+                                    width: 10px;
+                                    height: 10px;
+                                    background: #dc3545;
+                                "
+                            ></span>
+
+                            <span class="text-danger fw-semibold">
+                                Producto agotado
+                            </span>
+
+                        </div>
+
+                        <p class="text-secondary small mt-2 mb-0">
+                            Actualmente no contamos con unidades disponibles.
                         </p>
 
                     {% endif %}
 
                 </div>
 
-                <a
-                    class="btn btn-outline-secondary"
-                    href="{% url 'lista_productos' %}"
-                >
-                    Seguir explorando
-                </a>
+                <!-- FORMULARIO PARA AGREGAR AL CARRITO -->
+                {% if producto.disponible and producto.stock > 0 %}
 
-                {# formulario-carrito: se implementará en la fase 5 #}
+                    <form
+                        method="post"
+                        action="{% url 'agregar_al_carrito' producto.id %}"
+                        class="form-agregar-carrito"
+                    >
+
+                        {% csrf_token %}
+
+                        <div class="campo-cantidad-carrito">
+
+                            <label for="cantidad-producto">
+                                Cantidad
+                            </label>
+
+                            <input
+                                id="cantidad-producto"
+                                type="number"
+                                name="cantidad"
+                                value="1"
+                                min="1"
+                                max="{{ producto.stock }}"
+                                step="1"
+                                required
+                            >
+
+                        </div>
+
+                        <button
+                            type="submit"
+                            class="boton-agregar-carrito"
+                        >
+                            🛒 Agregar al carrito
+                        </button>
+
+                    </form>
+
+                {% endif %}
+
+                <!-- VOLVER AL CATÁLOGO -->
+                <div class="mt-4">
+
+                    <a
+                        href="{% url 'lista_productos' %}"
+                        class="text-decoration-none fw-semibold"
+                        style="color: #c96117;"
+                    >
+                        ← Volver a todos los productos
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- INFORMACIÓN ADICIONAL -->
+            <div
+                class="mt-3 p-3 rounded-3"
+                style="background: #fff2e8;"
+            >
+
+                <div class="d-flex align-items-center gap-3">
+
+                    <span style="font-size: 1.6rem;" aria-hidden="true">
+                        🐶
+                    </span>
+
+                    <div>
+                        <strong class="d-block">
+                            En Patitas del Valle
+                        </strong>
+
+                        <small class="text-secondary">
+                            Queremos ofrecer productos que ayuden al bienestar
+                            de tu mascota.
+                        </small>
+                    </div>
+
+                </div>
 
             </div>
 
         </div>
 
-    </div>
+    </section>
 
-</section>
+</div>
 
 {% endblock %}
