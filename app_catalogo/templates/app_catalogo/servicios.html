@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block titulo %}Nuestros servicios{% endblock %}
+
+{% block contenido %}
+
+<section class="py-4 py-lg-5">
+
+    <div class="container">
+
+        <!-- Encabezado -->
+        <div class="catalogo-encabezado mb-4">
+
+            <span class="etiqueta mb-2">
+                Cuidado y bienestar
+            </span>
+
+            <h1 class="h2 fw-bold">
+                Nuestros servicios
+            </h1>
+
+            <p class="text-muted mb-0">
+                Brindamos atención y cuidado para que tu mascota
+                siempre esté saludable y feliz.
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            {% for servicio in servicios %}
+
+                <div class="col-md-6 col-lg-4">
+
+                    <article class="card tarjeta-servicio h-100">
+
+                        <!-- Imagen del servicio -->
+                        {% if servicio.imagen %}
+
+                            <img
+                                class="imagen-servicio"
+                                src="{{ servicio.imagen.url }}"
+                                alt="{{ servicio.nombre }}"
+                            >
+
+                        {% else %}
+
+                            <div class="imagen-servicio sin-imagen">
+                                <span>🐶</span>
+                            </div>
+
+                        {% endif %}
+
+                        <div class="card-body">
+
+                            <span class="etiqueta mb-2">
+                                {{ servicio.get_tipo_display }}
+                            </span>
+
+                            <h2 class="h5 fw-bold">
+                                {{ servicio.nombre }}
+                            </h2>
+
+                            <p class="text-muted">
+                                {{ servicio.descripcion }}
+                            </p>
+
+                            <p class="precio mb-2">
+                                ${{ servicio.precio|floatformat:0 }}
+                            </p>
+
+                            <p class="text-muted mb-0">
+                                Duración aproximada:
+                                {{ servicio.duracion_minutos }} minutos
+                            </p>
+
+                        </div>
+
+                        <div class="card-footer">
+
+                            {# boton-agendar: se implementará en la fase 7 #}
+
+                            <span class="text-muted small">
+                                Agenda próximamente disponible.
+                            </span>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            {% empty %}
+
+                <div class="col-12">
+
+                    <div class="catalogo-vacio text-center p-5">
+
+                        <div class="icono-vacio">🐾</div>
+
+                        <h2 class="h5 fw-bold mt-3">
+                            No hay servicios disponibles
+                        </h2>
+
+                        <p class="text-muted mb-0">
+                            Próximamente encontrarás nuestros servicios aquí.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

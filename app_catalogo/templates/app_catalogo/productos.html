@@ -1,0 +1,221 @@
+{% extends "base.html" %}
+
+{% block titulo %}Productos{% endblock %}
+
+{% block contenido %}
+
+<section class="py-4 py-lg-5">
+
+    <div class="container">
+
+        <!-- Encabezado del catálogo -->
+        <div class="catalogo-encabezado mb-4">
+
+            <span class="etiqueta mb-2">
+                Nuestra tienda
+            </span>
+
+            <h1 class="h2 fw-bold">
+                Productos para tu mascota
+            </h1>
+
+            <p class="text-muted mb-0">
+                Encuentra alimentos, juguetes, accesorios
+                y productos para el cuidado de tus compañeros.
+            </p>
+
+        </div>
+
+        <!-- Buscador y filtros -->
+        <form
+            class="barra-filtros row g-3 align-items-end mb-4"
+            method="get"
+        >
+
+            <div class="col-md-4">
+
+                <label
+                    class="form-label fw-semibold"
+                    for="categoria"
+                >
+                    Categoría
+                </label>
+
+                <select
+                    class="form-select"
+                    id="categoria"
+                    name="categoria"
+                >
+
+                    <option value="">
+                        Todas las categorías
+                    </option>
+
+                    {% for categoria in categorias %}
+
+                        <option
+                            value="{{ categoria.id }}"
+                            {% if categoria_id == categoria.id|stringformat:"s" %}
+                                selected
+                            {% endif %}
+                        >
+                            {{ categoria.nombre }}
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <div class="col-md-5">
+
+                <label
+                    class="form-label fw-semibold"
+                    for="busqueda"
+                >
+                    Buscar producto
+                </label>
+
+                <input
+                    class="form-control"
+                    type="search"
+                    id="busqueda"
+                    name="q"
+                    value="{{ busqueda }}"
+                    placeholder="Ej. Concentrado, pelota..."
+                >
+
+            </div>
+
+            <div class="col-md-3 d-flex gap-2">
+
+                <button
+                    class="btn boton-principal flex-grow-1"
+                    type="submit"
+                >
+                    Buscar
+                </button>
+
+                <a
+                    class="btn btn-outline-secondary"
+                    href="{% url 'lista_productos' %}"
+                >
+                    Limpiar
+                </a>
+
+            </div>
+
+        </form>
+
+        <!-- Listado de productos -->
+        <div class="row g-4">
+
+            {% for producto in productos %}
+
+                <div class="col-sm-6 col-lg-4 col-xl-3">
+
+                    <article class="card tarjeta-producto h-100">
+
+                        <!-- Imagen del producto -->
+                        {% if producto.imagen %}
+
+                            <img
+                                class="card-img-top imagen-producto"
+                                src="{{ producto.imagen.url }}"
+                                alt="{{ producto.nombre }}"
+                            >
+
+                        {% else %}
+
+                            <div class="sin-imagen">
+                                <span>🐾</span>
+                                <small>Imagen no disponible</small>
+                            </div>
+
+                        {% endif %}
+
+                        <!-- Información -->
+                        <div class="card-body">
+
+                            <span class="etiqueta mb-2">
+                                {{ producto.categoria.nombre }}
+                            </span>
+
+                            <h2 class="h5 card-title">
+                                {{ producto.nombre }}
+                            </h2>
+
+                            <p class="precio mb-2">
+                                ${{ producto.precio|floatformat:0 }}
+                            </p>
+
+                            {% if producto.stock > 0 %}
+
+                                <span class="estado-disponible">
+                                    Disponible
+                                </span>
+
+                            {% else %}
+
+                                <span class="estado-agotado">
+                                    Agotado
+                                </span>
+
+                            {% endif %}
+
+                        </div>
+
+                        <!-- Acción -->
+                        <div class="card-footer">
+
+                            <a
+                                class="btn boton-principal w-100"
+                                href="{% url 'detalle_producto' producto.id %}"
+                            >
+                                Ver producto
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            {% empty %}
+
+                <div class="col-12">
+
+                    <div class="catalogo-vacio text-center p-5">
+
+                        <div class="icono-vacio">🔎</div>
+
+                        <h2 class="h5 fw-bold mt-3">
+                            No encontramos productos
+                        </h2>
+
+                        <p class="text-muted mb-3">
+                            Prueba con otra búsqueda o selecciona
+                            una categoría diferente.
+                        </p>
+
+                        <a
+                            class="btn boton-principal"
+                            href="{% url 'lista_productos' %}"
+                        >
+                            Ver todos los productos
+                        </a>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

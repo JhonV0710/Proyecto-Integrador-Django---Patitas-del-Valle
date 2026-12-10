@@ -32,6 +32,7 @@ urlpatterns = [
     
     path("", views.inicio, name="inicio"),
     path("usuarios/", include("app_usuarios.urls")),
+    path("catalogo/", include("app_catalogo.urls")),
 ]
 
 

@@ -1,4 +1,5 @@
 {% load static %}
+
 <!DOCTYPE html>
 <html lang="es">
 
@@ -6,14 +7,34 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
+    <meta name="theme-color" content="#FFF9F4">
     <meta
         name="description"
-        content="Patitas del Valle: productos y servicios para el cuidado y bienestar de tus mascotas en Cali."
+        content="Patitas del Valle: productos y servicios para el cuidado y bienestar de tus mascotas."
     >
 
     <title>
         {% block titulo %}Inicio{% endblock %} | Patitas del Valle
     </title>
+
+    <!-- Favicon -->
+    <link
+        rel="icon"
+        href="{% static 'favicon/favicon.ico' %}"
+    >
+
+    <link
+        rel="icon"
+        type="image/png"
+        sizes="32x32"
+        href="{% static 'favicon/favicon-32x32.png' %}"
+    >
+
+    <link
+        rel="apple-touch-icon"
+        sizes="180x180"
+        href="{% static 'favicon/apple-touch-icon.png' %}"
+    >
 
     <!-- Bootstrap -->
     <link
@@ -21,7 +42,7 @@
         rel="stylesheet"
     >
 
-    <!-- Estilos propios -->
+    <!-- CSS propio -->
     <link
         href="{% static 'css/styles.css' %}"
         rel="stylesheet"
@@ -30,189 +51,462 @@
 
 <body>
 
-    <!-- Barra de navegación -->
-    <nav class="navbar navbar-expand-lg navbar-dark barra-patitas">
+    <!-- ====================================
+         CABECERA SUPERIOR
+    ===================================== -->
 
-        <div class="container">
+    <header class="topbar-patitas">
 
-            <!-- Marca -->
-            <a class="navbar-brand" href="{% url 'inicio' %}">
-                <span class="marca-icono">🐾</span>
-                Patitas del Valle
-            </a>
+        <div class="topbar-inner container-fluid px-3 px-lg-4">
 
-            <!-- Botón para dispositivos móviles -->
-            <button
-                class="navbar-toggler"
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#menuPrincipal"
-                aria-controls="menuPrincipal"
-                aria-expanded="false"
-                aria-label="Mostrar menú"
-            >
-                <span class="navbar-toggler-icon"></span>
-            </button>
+            <!-- Marca y botón del menú lateral -->
+            <div class="topbar-izquierda">
 
-            <!-- Contenido del menú -->
-            <div class="collapse navbar-collapse" id="menuPrincipal">
+                <button
+                    class="boton-menu-lateral d-lg-none"
+                    type="button"
+                    data-bs-toggle="offcanvas"
+                    data-bs-target="#menuLateral"
+                    aria-controls="menuLateral"
+                    aria-label="Abrir menú de navegación"
+                >
+                    <svg
+                        viewBox="0 0 24 24"
+                        width="22"
+                        height="22"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                    >
+                        <path d="M4 6h16"></path>
+                        <path d="M4 12h16"></path>
+                        <path d="M4 18h16"></path>
+                    </svg>
+                </button>
 
-                <ul class="navbar-nav ms-auto align-items-lg-center">
-
-                    <!-- Opciones generales -->
-                    <li class="nav-item">
-                        <a class="nav-link" href="{% url 'inicio' %}">
-                            Inicio
-                        </a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="{% url 'inicio' %}#beneficios">
-                            Nosotros
-                        </a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="{% url 'inicio' %}#servicios">
-                            Servicios
-                        </a>
-                    </li>
-
-                    {# menu-izquierda #}
-
-                    <!-- Opciones para usuarios autenticados -->
-                    {% if user.is_authenticated %}
-
-                        <li class="nav-item">
-                            <a class="nav-link" href="{% url 'perfil' %}">
-                                👤 {{ user.first_name|default:user.username }}
-                            </a>
-                        </li>
-
-                        <li class="nav-item">
-
-                            <form
-                                method="post"
-                                action="{% url 'logout' %}"
-                                class="d-inline"
-                            >
-
-                                {% csrf_token %}
-
-                                <button
-                                    class="btn btn-sm btn-outline-light ms-lg-2"
-                                    type="submit"
-                                >
-                                    Cerrar sesión
-                                </button>
-
-                            </form>
-
-                        </li>
-
-                    {% endif %}
-
-                    <!-- Opciones para visitantes -->
-                    {% if not user.is_authenticated %}
-
-                        <li class="nav-item">
-                            <a class="nav-link" href="{% url 'login' %}">
-                                Ingresar
-                            </a>
-                        </li>
-
-                        <li class="nav-item">
-                            <a
-                                class="btn btn-sm btn-light ms-lg-2"
-                                href="{% url 'registro' %}"
-                            >
-                                Crear cuenta
-                            </a>
-                        </li>
-
-                    {% endif %}
-
-                    {# menu-carrito #}
-                    {# menu-derecha #}
-
-                </ul>
-
-            </div>
-
-        </div>
-
-    </nav>
-
-    <!-- Contenido principal -->
-    <main class="contenido-principal">
-
-        <!-- Mensajes del sistema -->
-        <div class="container">
-
-            {% for mensaje in messages %}
-
-                <div
-                    class="alert alert-{% if mensaje.tags == 'error' %}danger{% else %}{{ mensaje.tags }}{% endif %} alert-dismissible fade show"
-                    role="alert"
+                <a
+                    href="{% url 'inicio' %}"
+                    class="marca-patitas"
                 >
 
-                    {{ mensaje }}
+                    <img
+                        src="{% static 'img/logo-patitas.png' %}"
+                        alt=""
+                        class="logo-patitas"
+                    >
 
-                    <button
-                        type="button"
-                        class="btn-close"
-                        data-bs-dismiss="alert"
-                        aria-label="Cerrar"
-                    ></button>
+                    <span class="marca-texto">
+                        <strong>Patitas del Valle</strong>
+                        <small>Cuidado y bienestar animal</small>
+                    </span>
 
-                </div>
+                </a>
 
-            {% endfor %}
+            </div>
 
-        </div>
+            <!-- Acciones de la cabecera -->
+            <div class="topbar-derecha">
 
-        <!-- Aquí se carga el contenido de cada página -->
-        {% block contenido %}
-        {% endblock %}
+                <a
+                    href="{% url 'inicio' %}"
+                    class="enlace-inicio"
+                >
+                    Inicio
+                </a>
 
-    </main>
+                {% if user.is_authenticated %}
 
-    <!-- Pie de página -->
-    <footer class="pie-patitas">
+                    <!-- Estado de conexión -->
+                    <div
+                        class="usuario-conectado"
+                        role="status"
+                    >
 
-        <div class="container">
+                        <span class="indicador-conexion"></span>
 
-            <div class="pie-contenido">
+                        <span class="texto-conexion">
+                            Conectado como
+                        </span>
 
-                <div>
+                        <strong>
+                            {{ user.first_name|default:user.username }}
+                        </strong>
+
+                    </div>
+
+                    <!-- Cierre de sesión seguro -->
+                    <form
+                        method="post"
+                        action="{% url 'logout' %}"
+                        class="form-cerrar-sesion"
+                    >
+
+                        {% csrf_token %}
+
+                        <button
+                            type="submit"
+                            class="boton-cerrar-sesion"
+                        >
+
+                            <svg
+                                viewBox="0 0 24 24"
+                                width="17"
+                                height="17"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+                                <path d="M10 17l5-5-5-5"></path>
+                                <path d="M15 12H3"></path>
+                                <path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"></path>
+                            </svg>
+
+                            Cerrar sesión
+
+                        </button>
+
+                    </form>
+
+                {% else %}
 
                     <a
-                        class="pie-marca"
-                        href="{% url 'inicio' %}"
+                        href="{% url 'login' %}"
+                        class="enlace-inicio"
                     >
-                        🐾 Patitas del Valle
+                        Ingresar
                     </a>
 
-                    <p>
-                        Cuidamos a quienes hacen especial cada día.
-                    </p>
+                    <a
+                        href="{% url 'registro' %}"
+                        class="boton-registro"
+                    >
+                        Crear cuenta
+                    </a>
 
-                </div>
-
-                <div class="pie-derechos">
-
-                    Cali, Valle del Cauca · {% now "Y" %}
-
-                </div>
+                {% endif %}
 
             </div>
 
         </div>
 
-    </footer>
+    </header>
+
+
+    <!-- ====================================
+         ESTRUCTURA PRINCIPAL
+    ===================================== -->
+
+    <div class="estructura-app">
+
+        <!-- MENÚ LATERAL -->
+
+        <aside
+            class="offcanvas-lg offcanvas-start sidebar-patitas"
+            tabindex="-1"
+            id="menuLateral"
+            aria-labelledby="tituloMenuLateral"
+        >
+
+            <!-- Encabezado visible en móviles -->
+            <div class="offcanvas-header sidebar-encabezado">
+
+                <div>
+                    <span class="sidebar-subtitulo">
+                        NAVEGACIÓN
+                    </span>
+
+                    <h2
+                        class="offcanvas-title"
+                        id="tituloMenuLateral"
+                    >
+                        Menú principal
+                    </h2>
+                </div>
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="offcanvas"
+                    data-bs-target="#menuLateral"
+                    aria-label="Cerrar menú"
+                ></button>
+
+            </div>
+
+
+            <!-- Contenido del menú -->
+            <div class="offcanvas-body sidebar-cuerpo">
+
+                <!-- Exploración -->
+                <div class="grupo-menu">
+
+                    <p class="titulo-grupo-menu">
+                        EXPLORAR
+                    </p>
+
+                    <nav aria-label="Navegación principal">
+
+                        <a
+                            href="{% url 'lista_productos' %}"
+                            class="enlace-menu"
+                        >
+
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M3 7h18l-1.5 13h-15L3 7Z"></path>
+                                <path d="M8 7a4 4 0 0 1 8 0"></path>
+                            </svg>
+
+                            <span>Productos</span>
+
+                        </a>
+
+                        <a
+                            href="{% url 'lista_servicios' %}"
+                            class="enlace-menu"
+                        >
+
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12 3v18"></path>
+                                <path d="M3 12h18"></path>
+                                <circle cx="12" cy="12" r="9"></circle>
+                            </svg>
+
+                            <span>Servicios</span>
+
+                        </a>
+
+                    </nav>
+
+                </div>
+
+
+                <div class="separador-menu"></div>
+
+
+                <!-- Cuenta del usuario -->
+                <div class="grupo-menu">
+
+                    <p class="titulo-grupo-menu">
+                        MI CUENTA
+                    </p>
+
+                    <nav aria-label="Mi cuenta">
+
+                        {% if user.is_authenticated %}
+
+                            <a
+                                href="{% url 'perfil' %}"
+                                class="enlace-menu"
+                            >
+
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <circle cx="12" cy="8" r="4"></circle>
+                                    <path d="M4 21a8 8 0 0 1 16 0"></path>
+                                </svg>
+
+                                <span>Mi perfil</span>
+
+                            </a>
+
+                            <a
+                                href="{% url 'nueva_mascota' %}"
+                                class="enlace-menu"
+                            >
+
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M12 20s-7-4.4-9-9.2C1.5 7 4 4 7.3 4 9.2 4 11 5 12 6.5 13 5 14.8 4 16.7 4 20 4 22.5 7 21 10.8 19 15.6 12 20 12 20Z"></path>
+                                </svg>
+
+                                <span>Registrar mascota</span>
+
+                            </a>
+
+                        {% else %}
+
+                            <a
+                                href="{% url 'login' %}"
+                                class="enlace-menu"
+                            >
+
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <circle cx="12" cy="8" r="4"></circle>
+                                    <path d="M4 21a8 8 0 0 1 16 0"></path>
+                                </svg>
+
+                                <span>Ingresar</span>
+
+                            </a>
+
+                            <a
+                                href="{% url 'registro' %}"
+                                class="enlace-menu"
+                            >
+
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M12 5v14"></path>
+                                    <path d="M5 12h14"></path>
+                                </svg>
+
+                                <span>Crear cuenta</span>
+
+                            </a>
+
+                        {% endif %}
+
+                    </nav>
+
+                </div>
+
+
+                <!-- Opciones administrativas -->
+                {% if perms.app_catalogo.change_producto or user.is_staff %}
+
+                    <div class="separador-menu"></div>
+
+                    <div class="grupo-menu">
+
+                        <p class="titulo-grupo-menu">
+                            ADMINISTRACIÓN
+                        </p>
+
+                        <nav aria-label="Administración">
+
+                            {% if perms.app_catalogo.change_producto %}
+
+                                <form
+                                    method="post"
+                                    action="{% url 'inicializar' %}"
+                                    class="form-enlace-menu"
+                                >
+
+                                    {% csrf_token %}
+
+                                    <button
+                                        type="submit"
+                                        class="enlace-menu boton-menu-accion"
+                                    >
+
+                                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                                            <path d="M4 4v6h6"></path>
+                                            <path d="M5.6 15a7 7 0 1 0-.5-6.5L4 10"></path>
+                                        </svg>
+
+                                        <span>Cargar datos de ejemplo</span>
+
+                                    </button>
+
+                                </form>
+
+                            {% endif %}
+
+                            {% if user.is_staff %}
+
+                                <a
+                                    href="{% url 'admin:index' %}"
+                                    class="enlace-menu"
+                                >
+
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <circle cx="12" cy="12" r="3"></circle>
+                                        <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.6 2.8-.2-.1a1.7 1.7 0 0 0-1.9.1 1.7 1.7 0 0 0-.9 1.5v.2H8.8v-.2a1.7 1.7 0 0 0-.9-1.5 1.7 1.7 0 0 0-1.9-.1l-.2.1-1.6-2.8.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-.9H3v-3.2h.2a1.7 1.7 0 0 0 1.5-.9 1.7 1.7 0 0 0-.3-1.9l-.1-.1 1.6-2.8.2.1a1.7 1.7 0 0 0 1.9-.1 1.7 1.7 0 0 0 .9-1.5V3h3.2v.2a1.7 1.7 0 0 0 .9 1.5 1.7 1.7 0 0 0 1.9.1l.2-.1 1.6 2.8-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.5.9h.2v3.2h-.2a1.7 1.7 0 0 0-1.5.9Z"></path>
+                                    </svg>
+
+                                    <span>Panel administrativo</span>
+
+                                </a>
+
+                            {% endif %}
+
+                        </nav>
+
+                    </div>
+
+                {% endif %}
+
+
+                <!-- Pie del menú -->
+                <div class="sidebar-pie mt-auto">
+
+                    <img
+                        src="{% static 'img/logo-patitas.png' %}"
+                        alt=""
+                    >
+
+                    <div>
+                        <strong>Patitas del Valle</strong>
+                        <small>Cali, Colombia</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- CONTENIDO DE CADA PÁGINA -->
+
+        <main class="contenido-principal">
+
+            <div class="contenido-contenedor container-fluid">
+
+                <!-- Mensajes de Django -->
+                <div aria-live="polite">
+
+                    {% for mensaje in messages %}
+
+                        <div
+                            class="alert alert-{% if mensaje.tags == 'error' %}danger{% else %}{{ mensaje.tags }}{% endif %} alert-dismissible fade show"
+                            role="alert"
+                        >
+
+                            {{ mensaje }}
+
+                            <button
+                                type="button"
+                                class="btn-close"
+                                data-bs-dismiss="alert"
+                                aria-label="Cerrar"
+                            ></button>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+                <!-- Bloque dinámico -->
+                {% block contenido %}
+                {% endblock %}
+
+            </div>
+
+
+            <!-- Pie de página -->
+            <footer class="pie-patitas">
+
+                <span>
+                    © {% now "Y" %} Patitas del Valle
+                </span>
+
+                <span>
+                    Cuidado y bienestar para tus mascotas.
+                </span>
+
+            </footer>
+
+        </main>
+
+    </div>
+
 
     <!-- Bootstrap JavaScript -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    ></script>
 
 </body>
 

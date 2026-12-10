@@ -134,6 +134,8 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internacionalización
 LANGUAGE_CODE = "es-co"
 
+USE_THOUSAND_SEPARATOR = True
+
 TIME_ZONE = "America/Bogota"
 
 USE_I18N = True
@@ -161,3 +163,4 @@ LOGIN_URL = "/usuarios/login/"
 
 # Duración de la sesión: 7 días
 SESSION_COOKIE_AGE = 60 * 60 * 24 * 7
+
