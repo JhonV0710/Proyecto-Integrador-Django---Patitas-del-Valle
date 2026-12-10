@@ -811,3 +811,38 @@ a {
     }
 
 }
+
+/* Formularios de autenticación */
+
+.tarjeta-auth {
+    border: 1px solid var(--borde);
+    border-radius: var(--radio-grande);
+    box-shadow: var(--sombra);
+    background-color: var(--blanco);
+}
+
+.tarjeta-auth .form-label {
+    color: var(--texto);
+    font-weight: 600;
+}
+
+.tarjeta-auth .form-control {
+    min-height: 46px;
+    border-color: var(--borde);
+    border-radius: 10px;
+}
+
+.tarjeta-auth .form-control:focus {
+    border-color: var(--naranja-secundario);
+    box-shadow: 0 0 0 0.2rem rgba(232, 135, 73, 0.2);
+}
+
+.enlace-auth {
+    color: var(--naranja-principal);
+    font-weight: 650;
+}
+
+.enlace-auth:hover {
+    color: #99451D;
+    text-decoration: underline;
+}

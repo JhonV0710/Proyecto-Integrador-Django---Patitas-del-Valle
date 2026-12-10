@@ -20,7 +20,10 @@
     >
 
     <!-- Estilos propios -->
-    <link href="{% static 'css/styles.css' %}" rel="stylesheet">
+    <link
+        href="{% static 'css/styles.css' %}"
+        rel="stylesheet"
+    >
 </head>
 
 <body>
@@ -48,6 +51,7 @@
 
             <div class="collapse navbar-collapse" id="menuPrincipal">
 
+                <!-- Enlaces principales -->
                 <ul class="navbar-nav ms-auto align-items-lg-center">
 
                     <li class="nav-item">
@@ -75,6 +79,59 @@
                     </li>
 
                     {# menu-izquierda #}
+
+                    <!-- Menú para usuarios autenticados -->
+                    {% if user.is_authenticated %}
+
+                        <li class="nav-item">
+                            <span class="nav-link">
+                                Hola,
+                                {{ user.first_name|default:user.username }}
+                            </span>
+                        </li>
+
+                        <li class="nav-item">
+                            <form
+                                method="post"
+                                action="{% url 'logout' %}"
+                                class="d-inline"
+                            >
+                                {% csrf_token %}
+
+                                <button
+                                    class="btn btn-sm btn-light ms-lg-2"
+                                    type="submit"
+                                >
+                                    Cerrar sesión
+                                </button>
+                            </form>
+                        </li>
+
+                    {% endif %}
+
+                    <!-- Menú para visitantes sin sesión -->
+                    {% if not user.is_authenticated %}
+
+                        <li class="nav-item">
+                            <a
+                                class="nav-link"
+                                href="{% url 'login' %}"
+                            >
+                                Ingresar
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a
+                                class="btn btn-sm btn-light ms-lg-2"
+                                href="{% url 'registro' %}"
+                            >
+                                Crear cuenta
+                            </a>
+                        </li>
+
+                    {% endif %}
+
                     {# menu-carrito #}
                     {# menu-derecha #}
 
@@ -88,10 +145,11 @@
 
         <div class="container">
 
-            <!-- Mensajes del sistema -->
+            <!-- Mensajes temporales de Django -->
             {% for mensaje in messages %}
+
                 <div
-                    class="alert alert-{% if mensaje.tags == 'error' %}danger{% else %}{{ mensaje.tags }}{% endif %} alert-dismissible fade show"
+                    class="alert alert-{{ mensaje.tags }} alert-dismissible fade show"
                     role="alert"
                 >
                     {{ mensaje }}
@@ -103,6 +161,7 @@
                         aria-label="Cerrar"
                     ></button>
                 </div>
+
             {% endfor %}
 
         </div>
