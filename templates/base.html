@@ -2,7 +2,9 @@
 
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -30,6 +32,7 @@
     {% block extra_css %}{% endblock %}
 
     <style>
+
         :root {
             --pv-naranja: #e87924;
             --pv-naranja-oscuro: #c96117;
@@ -57,7 +60,9 @@
             min-height: 100vh;
         }
 
-        /* Menú lateral */
+        /* =================================
+           MENÚ LATERAL
+        ================================= */
 
         .sidebar {
             --bs-offcanvas-width: 276px;
@@ -65,7 +70,7 @@
             width: 276px;
             flex: 0 0 276px;
             min-height: 100vh;
-            background: #ffffff;
+            background: #fff;
             border-right: 1px solid var(--pv-borde);
             z-index: 1045;
         }
@@ -89,8 +94,8 @@
             align-items: center;
             gap: 12px;
             padding: 0 8px 28px;
-            text-decoration: none;
             color: var(--pv-texto);
+            text-decoration: none;
         }
 
         .marca-patitas img {
@@ -211,7 +216,9 @@
             line-height: 1.5;
         }
 
-        /* Área principal */
+        /* =================================
+           ÁREA PRINCIPAL
+        ================================= */
 
         .main-app {
             display: flex;
@@ -229,7 +236,7 @@
             align-items: center;
             min-height: 76px;
             padding: 12px 30px;
-            background: #ffffff;
+            background: #fff;
             border-bottom: 1px solid var(--pv-borde);
         }
 
@@ -314,7 +321,9 @@
             background: var(--pv-naranja-oscuro);
         }
 
-        /* Contenido y mensajes */
+        /* =================================
+           CONTENIDO
+        ================================= */
 
         .contenido-principal {
             flex: 1;
@@ -333,16 +342,19 @@
 
         .footer-principal {
             padding: 20px 30px;
-            background: #ffffff;
+            background: #fff;
             border-top: 1px solid var(--pv-borde);
             color: var(--pv-texto-secundario);
             font-size: 0.8rem;
             text-align: center;
         }
 
-        /* Adaptación para móviles y tabletas */
+        /* =================================
+           RESPONSIVE
+        ================================= */
 
         @media (max-width: 991.98px) {
+
             .sidebar {
                 width: min(86vw, 300px);
                 min-height: 100vh;
@@ -364,9 +376,11 @@
             .footer-principal {
                 padding: 17px;
             }
+
         }
 
         @media (max-width: 575.98px) {
+
             .topbar {
                 align-items: flex-start;
                 gap: 10px;
@@ -399,15 +413,21 @@
             .contenido-principal {
                 padding: 20px 13px;
             }
+
         }
+
     </style>
+
 </head>
 
 <body>
 
 <div class="app-layout">
 
-    <!-- MENÚ LATERAL -->
+    <!-- =================================
+         MENÚ LATERAL
+    ================================== -->
+
     <aside
         class="offcanvas-lg offcanvas-start sidebar"
         tabindex="-1"
@@ -416,6 +436,7 @@
     >
 
         <div class="offcanvas-header d-lg-none border-bottom">
+
             <h5 class="offcanvas-title" id="tituloMenuLateral">
                 Menú principal
             </h5>
@@ -427,6 +448,7 @@
                 data-bs-target="#menuLateral"
                 aria-label="Cerrar menú"
             ></button>
+
         </div>
 
         <div class="offcanvas-body">
@@ -442,51 +464,81 @@
                     >
 
                     <span class="marca-texto">
+
                         <strong>Patitas del Valle</strong>
+
                         <small>TIENDA PARA MASCOTAS</small>
+
                     </span>
 
                 </a>
 
                 <!-- INICIO -->
-                <nav class="menu-navegacion" aria-label="Navegación principal">
+                <nav
+                    class="menu-navegacion"
+                    aria-label="Navegación principal"
+                >
 
                     <a
                         href="{% url 'inicio' %}"
                         class="enlace-menu {% if request.resolver_match.url_name == 'inicio' %}activo{% endif %}"
                     >
-                        <span class="icono-enlace" aria-hidden="true">⌂</span>
+
+                        <span class="icono-enlace" aria-hidden="true">
+                            ⌂
+                        </span>
+
                         <span>Inicio</span>
+
                     </a>
 
                 </nav>
 
                 <!-- EXPLORAR -->
-                <div class="menu-seccion">EXPLORAR</div>
+                <div class="menu-seccion">
+                    EXPLORAR
+                </div>
 
-                <nav class="menu-navegacion" aria-label="Catálogo">
+                <nav
+                    class="menu-navegacion"
+                    aria-label="Catálogo"
+                >
 
                     <a
                         href="{% url 'lista_productos' %}"
                         class="enlace-menu {% if request.resolver_match.url_name == 'lista_productos' or request.resolver_match.url_name == 'detalle_producto' %}activo{% endif %}"
                     >
-                        <span class="icono-enlace" aria-hidden="true">🛍</span>
+
+                        <span class="icono-enlace" aria-hidden="true">
+                            🛍
+                        </span>
+
                         <span>Productos</span>
+
                     </a>
 
                     <a
                         href="{% url 'lista_servicios' %}"
                         class="enlace-menu {% if request.resolver_match.url_name == 'lista_servicios' %}activo{% endif %}"
                     >
-                        <span class="icono-enlace" aria-hidden="true">✂</span>
+
+                        <span class="icono-enlace" aria-hidden="true">
+                            ✂
+                        </span>
+
                         <span>Servicios</span>
+
                     </a>
 
                     <a
                         href="{% url 'ver_carrito' %}"
                         class="enlace-menu {% if request.resolver_match.url_name == 'ver_carrito' %}activo{% endif %}"
                     >
-                        <span class="icono-enlace" aria-hidden="true">🛒</span>
+
+                        <span class="icono-enlace" aria-hidden="true">
+                            🛒
+                        </span>
+
                         <span>Carrito</span>
 
                         <span
@@ -495,6 +547,7 @@
                         >
                             {{ carrito_cantidad }}
                         </span>
+
                     </a>
 
                 </nav>
@@ -502,9 +555,14 @@
                 <div class="separador-menu"></div>
 
                 <!-- MI CUENTA -->
-                <div class="menu-seccion">MI CUENTA</div>
+                <div class="menu-seccion">
+                    MI CUENTA
+                </div>
 
-                <nav class="menu-navegacion" aria-label="Mi cuenta">
+                <nav
+                    class="menu-navegacion"
+                    aria-label="Mi cuenta"
+                >
 
                     {% if user.is_authenticated %}
 
@@ -512,16 +570,40 @@
                             href="{% url 'perfil' %}"
                             class="enlace-menu {% if request.resolver_match.url_name == 'perfil' %}activo{% endif %}"
                         >
-                            <span class="icono-enlace" aria-hidden="true">👤</span>
+
+                            <span class="icono-enlace" aria-hidden="true">
+                                👤
+                            </span>
+
                             <span>Mi perfil y mascotas</span>
+
                         </a>
 
                         <a
                             href="{% url 'nueva_mascota' %}"
                             class="enlace-menu {% if request.resolver_match.url_name == 'nueva_mascota' %}activo{% endif %}"
                         >
-                            <span class="icono-enlace" aria-hidden="true">🐾</span>
+
+                            <span class="icono-enlace" aria-hidden="true">
+                                🐾
+                            </span>
+
                             <span>Registrar mascota</span>
+
+                        </a>
+
+                        <!-- NUEVO: MIS PEDIDOS -->
+                        <a
+                            href="{% url 'mis_pedidos' %}"
+                            class="enlace-menu {% if request.resolver_match.url_name == 'mis_pedidos' or request.resolver_match.url_name == 'detalle_pedido' or request.resolver_match.url_name == 'confirmar_pedido' %}activo{% endif %}"
+                        >
+
+                            <span class="icono-enlace" aria-hidden="true">
+                                📦
+                            </span>
+
+                            <span>Mis pedidos</span>
+
                         </a>
 
                     {% else %}
@@ -530,16 +612,26 @@
                             href="{% url 'login' %}"
                             class="enlace-menu {% if request.resolver_match.url_name == 'login' %}activo{% endif %}"
                         >
-                            <span class="icono-enlace" aria-hidden="true">↪</span>
+
+                            <span class="icono-enlace" aria-hidden="true">
+                                ↪
+                            </span>
+
                             <span>Iniciar sesión</span>
+
                         </a>
 
                         <a
                             href="{% url 'registro' %}"
                             class="enlace-menu {% if request.resolver_match.url_name == 'registro' %}activo{% endif %}"
                         >
-                            <span class="icono-enlace" aria-hidden="true">＋</span>
+
+                            <span class="icono-enlace" aria-hidden="true">
+                                ＋
+                            </span>
+
                             <span>Crear una cuenta</span>
+
                         </a>
 
                     {% endif %}
@@ -547,20 +639,30 @@
                 </nav>
 
                 <!-- ADMINISTRACIÓN -->
-                {% if user.is_authenticated and user.is_superuser or user.is_authenticated and perms.app_catalogo.add_producto %}
+                {% if user.is_authenticated and perms.app_catalogo.add_producto %}
 
                     <div class="separador-menu"></div>
 
-                    <div class="menu-seccion">ADMINISTRACIÓN</div>
+                    <div class="menu-seccion">
+                        ADMINISTRACIÓN
+                    </div>
 
-                    <nav class="menu-navegacion" aria-label="Administración">
+                    <nav
+                        class="menu-navegacion"
+                        aria-label="Administración"
+                    >
 
                         <a
                             href="{% url 'admin:index' %}"
                             class="enlace-menu"
                         >
-                            <span class="icono-enlace" aria-hidden="true">⚙</span>
+
+                            <span class="icono-enlace" aria-hidden="true">
+                                ⚙
+                            </span>
+
                             <span>Panel administrativo</span>
+
                         </a>
 
                     </nav>
@@ -570,19 +672,29 @@
                         action="{% url 'inicializar' %}"
                         class="form-inicializar"
                     >
+
                         {% csrf_token %}
 
-                        <button type="submit" class="boton-inicializar">
+                        <button
+                            type="submit"
+                            class="boton-inicializar"
+                        >
                             ＋ Cargar datos de ejemplo
                         </button>
+
                     </form>
 
                 {% endif %}
 
+                <!-- PIE DEL MENÚ -->
                 <div class="sidebar-footer">
+
                     <strong>Patitas del Valle</strong><br>
+
                     Cali, Valle del Cauca<br>
+
                     Cuidamos a quienes alegran tu vida. 🐾
+
                 </div>
 
             </div>
@@ -591,7 +703,10 @@
 
     </aside>
 
-    <!-- ÁREA PRINCIPAL -->
+    <!-- =================================
+         ÁREA PRINCIPAL
+    ================================== -->
+
     <main class="main-app">
 
         <!-- BARRA SUPERIOR -->
@@ -630,11 +745,18 @@
 
                     </div>
 
-                    <a href="{% url 'perfil' %}" class="boton-cuenta">
+                    <a
+                        href="{% url 'perfil' %}"
+                        class="boton-cuenta"
+                    >
                         Mi cuenta
                     </a>
 
-                    <form method="post" action="{% url 'logout' %}">
+                    <form
+                        method="post"
+                        action="{% url 'logout' %}"
+                    >
+
                         {% csrf_token %}
 
                         <button
@@ -643,15 +765,22 @@
                         >
                             Salir
                         </button>
+
                     </form>
 
                 {% else %}
 
-                    <a href="{% url 'login' %}" class="boton-cuenta">
+                    <a
+                        href="{% url 'login' %}"
+                        class="boton-cuenta"
+                    >
                         Iniciar sesión
                     </a>
 
-                    <a href="{% url 'registro' %}" class="boton-cerrar-sesion text-decoration-none">
+                    <a
+                        href="{% url 'registro' %}"
+                        class="boton-cerrar-sesion text-decoration-none"
+                    >
                         Registrarse
                     </a>
 
@@ -710,8 +839,10 @@
 
         <!-- PIE DE PÁGINA -->
         <footer class="footer-principal">
+
             © {% now "Y" %} Patitas del Valle · Cali, Valle del Cauca.
             Todos los derechos reservados.
+
         </footer>
 
     </main>

@@ -2780,3 +2780,26 @@ button:focus-visible {
         font-size: 1.65rem;
     }
 }
+
+/* Botón de confirmación del pedido */
+
+.boton-confirmar-pedido {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin-top: 22px;
+    padding: 13px 16px;
+    border-radius: 9px;
+    background: #e87924;
+    color: #fff;
+    font-weight: 800;
+    text-align: center;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+.boton-confirmar-pedido:hover {
+    background: #c96117;
+    color: #fff;
+}
