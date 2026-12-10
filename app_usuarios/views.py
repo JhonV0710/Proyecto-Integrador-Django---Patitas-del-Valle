@@ -12,6 +12,7 @@ from django.db import IntegrityError, transaction
 from django.shortcuts import redirect, render
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
+from django.views.decorators.cache import never_cache
 
 from .models import Perfil
 
@@ -91,7 +92,7 @@ def validar_registro(datos, password, password2):
 
     return errores
 
-
+@never_cache
 def registro(request):
     """Registra un cliente y crea su perfil."""
 
@@ -157,7 +158,7 @@ def registro(request):
         },
     )
 
-
+@never_cache
 def iniciar_sesion(request):
     """Autentica al usuario e inicia su sesión."""
 
