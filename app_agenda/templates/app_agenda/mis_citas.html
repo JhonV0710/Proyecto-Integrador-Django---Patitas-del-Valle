@@ -4,36 +4,28 @@
 
 {% block contenido %}
 
-<section class="container-fluid px-0">
+<div class="container py-4">
 
-    <header class="d-flex justify-content-between align-items-start flex-wrap gap-3 mb-4">
+    <!-- Encabezado -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
 
         <div>
-            <span class="text-uppercase fw-bold small"
-                  style="color: #e87924; letter-spacing: 1.5px;">
-                MI CUENTA
-            </span>
+            <h1 class="h3 fw-bold mb-1">Mis citas</h1>
 
-            <h1 class="fw-bold mt-2 mb-2">Mis citas</h1>
-
-            <p class="text-secondary mb-0">
-                Consulta las solicitudes y el estado de tus servicios.
+            <p class="text-muted mb-0">
+                Consulte y administre sus citas programadas.
             </p>
         </div>
 
-        <a
-            href="{% url 'lista_servicios' %}"
-            class="btn text-white fw-bold"
-            style="background: #e87924;"
-        >
-            + Agendar servicio
+        <a href="{% url 'lista_servicios' %}" class="btn btn-success">
+            Agendar otro servicio
         </a>
 
-    </header>
+    </div>
 
     {% if citas %}
 
-        <div class="card border-0 shadow-sm rounded-4">
+        <div class="card border-0 shadow-sm">
 
             <div class="card-body p-0">
 
@@ -42,13 +34,15 @@
                     <table class="table table-hover align-middle mb-0">
 
                         <thead class="table-light">
+
                             <tr>
-                                <th class="px-4 py-3">Servicio</th>
-                                <th class="py-3">Mascota</th>
-                                <th class="py-3">Fecha y hora</th>
-                                <th class="py-3">Estado</th>
-                                <th class="py-3 text-end px-4">Acciones</th>
+                                <th class="ps-3">Servicio</th>
+                                <th>Mascota</th>
+                                <th>Fecha y hora</th>
+                                <th>Estado</th>
+                                <th class="text-center">Acciones</th>
                             </tr>
+
                         </thead>
 
                         <tbody>
@@ -57,59 +51,59 @@
 
                                 <tr>
 
-                                    <td class="px-4">
-                                        <strong class="d-block">
+                                    <!-- Servicio -->
+                                    <td class="ps-3">
+                                        <strong>
                                             {{ cita.servicio.nombre }}
                                         </strong>
 
-                                        <small class="text-secondary">
+                                        <div class="small text-muted">
                                             {{ cita.servicio.get_tipo_display }}
-                                        </small>
+                                        </div>
                                     </td>
 
+                                    <!-- Mascota -->
                                     <td>
-                                        <strong>
-                                            {{ cita.mascota.nombre }}
-                                        </strong>
+                                        {{ cita.mascota.nombre }}
+
+                                        <div class="small text-muted">
+                                            {{ cita.mascota.get_especie_display }}
+                                        </div>
                                     </td>
 
+                                    <!-- Fecha y hora -->
                                     <td>
                                         {{ cita.fecha_hora|date:"d/m/Y" }}
-                                        <br>
-                                        <small class="text-secondary">
-                                            {{ cita.fecha_hora|date:"H:i" }}
-                                        </small>
+
+                                        <div class="small text-muted">
+                                            {{ cita.fecha_hora|date:"h:i A" }}
+                                        </div>
                                     </td>
 
+                                    <!-- Estado -->
                                     <td>
 
-                                        {% if cita.estado == 'SOLICITADA' %}
+                                        {% if cita.estado == "SOLICITADA" %}
 
                                             <span class="badge bg-warning text-dark">
                                                 {{ cita.get_estado_display }}
                                             </span>
 
-                                        {% elif cita.estado == 'CONFIRMADA' %}
-
-                                            <span class="badge bg-primary">
-                                                {{ cita.get_estado_display }}
-                                            </span>
-
-                                        {% elif cita.estado == 'REALIZADA' %}
+                                        {% elif cita.estado == "CONFIRMADA" %}
 
                                             <span class="badge bg-success">
                                                 {{ cita.get_estado_display }}
                                             </span>
 
-                                        {% elif cita.estado == 'CANCELADA' %}
+                                        {% elif cita.estado == "REALIZADA" %}
 
-                                            <span class="badge bg-danger">
+                                            <span class="badge bg-primary">
                                                 {{ cita.get_estado_display }}
                                             </span>
 
-                                        {% else %}
+                                        {% elif cita.estado == "CANCELADA" %}
 
-                                            <span class="badge bg-secondary">
+                                            <span class="badge bg-danger">
                                                 {{ cita.get_estado_display }}
                                             </span>
 
@@ -117,13 +111,15 @@
 
                                     </td>
 
-                                    <td class="text-end px-4">
+                                    <!-- Acciones -->
+                                    <td class="text-center">
 
-                                        {% if cita.estado == 'SOLICITADA' or cita.estado == 'CONFIRMADA' %}
+                                        {% if cita.estado == "SOLICITADA" or cita.estado == "CONFIRMADA" %}
 
                                             <form
-                                                method="post"
+                                                method="POST"
                                                 action="{% url 'cancelar_cita' cita.id %}"
+                                                onsubmit="return confirm('¿Está seguro de que desea cancelar esta cita? Esta acción no se puede deshacer.');"
                                             >
 
                                                 {% csrf_token %}
@@ -132,15 +128,15 @@
                                                     type="submit"
                                                     class="btn btn-sm btn-outline-danger"
                                                 >
-                                                    Cancelar
+                                                    Cancelar cita
                                                 </button>
 
                                             </form>
 
                                         {% else %}
 
-                                            <span class="text-secondary small">
-                                                Sin acciones
+                                            <span class="text-muted small">
+                                                Sin acciones disponibles
                                             </span>
 
                                         {% endif %}
@@ -161,42 +157,36 @@
 
         </div>
 
-        <p class="small text-secondary mt-3">
-            Las citas solicitadas están pendientes de confirmación.
-            Puedes cancelar las citas solicitadas o confirmadas.
-        </p>
-
     {% else %}
 
-        <div class="card border-0 shadow-sm rounded-4 text-center p-5">
+        <!-- Estado sin citas -->
+        <div class="card border-0 shadow-sm">
 
-            <div class="mb-3" style="font-size: 3rem;">
-                📅
-            </div>
+            <div class="card-body text-center py-5">
 
-            <h2 class="h4 fw-bold">
-                Todavía no tienes citas
-            </h2>
+                <div class="display-4 mb-3">
+                    🐾
+                </div>
 
-            <p class="text-secondary mx-auto" style="max-width: 430px;">
-                Cuando solicites un servicio para tu mascota,
-                podrás consultar aquí la fecha, el horario y el estado.
-            </p>
+                <h2 class="h5 fw-bold">
+                    Todavía no tienes citas
+                </h2>
 
-            <div>
-                <a
-                    href="{% url 'lista_servicios' %}"
-                    class="btn text-white fw-bold px-4 py-2"
-                    style="background: #e87924;"
-                >
+                <p class="text-muted">
+                    Cuando solicites un servicio, podrás consultar
+                    aquí tus citas y sus respectivos estados.
+                </p>
+
+                <a href="{% url 'lista_servicios' %}" class="btn btn-success">
                     Explorar servicios
                 </a>
+
             </div>
 
         </div>
 
     {% endif %}
 
-</section>
+</div>
 
 {% endblock %}
