@@ -8,20 +8,25 @@ from app_catalogo.models import Producto, Servicio
 def inicio(request):
     """
     Muestra la portada con productos y servicios
-    consultados directamente desde la base de datos.
+    consultados desde la base de datos.
     """
 
-    contexto = {
-        "destacados": (
-            Producto.objects
-            .filter(disponible=True, stock__gt=0)
-            .select_related("categoria")[:4]
-        ),
+    destacados = (
+        Producto.objects
+        .filter(disponible=True, stock__gt=0)
+        .select_related("categoria")
+        .order_by("-creado_en")[:4]
+    )
 
-        "servicios": (
-            Servicio.objects
-            .filter(activo=True)[:3]
-        ),
+    servicios = (
+        Servicio.objects
+        .filter(activo=True)
+        .order_by("tipo", "nombre")[:3]
+    )
+
+    contexto = {
+        "destacados": destacados,
+        "servicios": servicios,
     }
 
     return render(request, "inicio.html", contexto)
