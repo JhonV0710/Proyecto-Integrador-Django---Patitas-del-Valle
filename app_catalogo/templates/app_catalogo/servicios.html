@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load imagenes %}
 
 {% block titulo %}Servicios para mascotas{% endblock %}
 
@@ -27,27 +28,13 @@
 
                 <article class="card border-0 shadow-sm rounded-4 h-100 overflow-hidden">
 
-                    {% if servicio.imagen %}
-
-                        <img
-                            src="{{ servicio.imagen.url }}"
+                    <img
+                            src="{% imagen_de servicio 'servicios' %}"
                             alt="{{ servicio.nombre }}"
                             class="card-img-top"
                             style="height: 210px; object-fit: cover;"
+                            loading="lazy"
                         >
-
-                    {% else %}
-
-                        <div
-                            class="d-flex align-items-center justify-content-center"
-                            style="height: 210px; background: #fff2e8;"
-                        >
-                            <span style="font-size: 4rem;" aria-hidden="true">
-                                🐾
-                            </span>
-                        </div>
-
-                    {% endif %}
 
                     <div class="card-body p-4">
 

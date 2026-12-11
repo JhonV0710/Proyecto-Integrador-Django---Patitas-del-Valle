@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% load static %}
+{% load imagenes %}
 
 {% block titulo %}Inicio{% endblock %}
 
@@ -181,27 +182,12 @@
                         class="inicio-producto-imagen"
                     >
 
-                        {% if producto.imagen %}
-
-                            <img
-                                src="{{ producto.imagen.url }}"
-                                alt="{{ producto.nombre }}"
-                                loading="lazy"
-                            >
-
-                        {% else %}
-
-                            <div class="inicio-imagen-pendiente">
-
-                                <span>🐾</span>
-
-                                <small>
-                                    Fotografía próximamente
-                                </small>
-
-                            </div>
-
-                        {% endif %}
+                        {% imagen_de producto "productos" as url_imagen_producto %}
+<img
+    src="{{ url_imagen_producto }}"
+    alt="{{ producto.nombre }}"
+    loading="lazy"
+>
 
                     </a>
 
@@ -307,6 +293,13 @@
             <div class="col-md-6 col-lg-4">
 
                 <article class="inicio-servicio-card h-100">
+
+                    <img
+                        src="{% imagen_de servicio 'servicios' %}"
+                        alt="{{ servicio.nombre }}"
+                        class="inicio-servicio-imagen"
+                        loading="lazy"
+                    >
 
                     <div class="inicio-servicio-icono">
 

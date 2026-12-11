@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load imagenes %}
 
 {% block titulo %}Agendar cita{% endblock %}
 
@@ -21,25 +22,13 @@
 
             <div class="card border-0 shadow-sm h-100">
 
-                {% if servicio.imagen %}
-
-                    <img
-                        src="{{ servicio.imagen.url }}"
+                <img
+                        src="{% imagen_de servicio 'servicios' %}"
                         class="card-img-top"
                         alt="{{ servicio.nombre }}"
                         style="height: 240px; object-fit: cover;"
+                        loading="lazy"
                     >
-
-                {% else %}
-
-                    <div
-                        class="d-flex align-items-center justify-content-center bg-light"
-                        style="height: 240px;"
-                    >
-                        <span class="display-1">🐾</span>
-                    </div>
-
-                {% endif %}
 
                 <div class="card-body">
 

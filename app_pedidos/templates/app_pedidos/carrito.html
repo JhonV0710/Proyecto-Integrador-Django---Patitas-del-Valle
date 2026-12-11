@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load imagenes %}
 
 {% block titulo %}Carrito de compras{% endblock %}
 
@@ -46,21 +47,12 @@
                                     <td>
                                         <div class="carrito-producto">
 
-                                            {% if item.producto.imagen %}
-
-                                                <img
-                                                    src="{{ item.producto.imagen.url }}"
-                                                    alt="{{ item.producto.nombre }}"
-                                                    class="carrito-producto-imagen"
-                                                >
-
-                                            {% else %}
-
-                                                <div class="carrito-producto-placeholder">
-                                                    🐾
-                                                </div>
-
-                                            {% endif %}
+                                            <img
+                                                src="{% imagen_de item.producto 'productos' %}"
+                                                alt="{{ item.producto.nombre }}"
+                                                class="carrito-producto-imagen"
+                                                loading="lazy"
+                                            >
 
                                             <div>
 

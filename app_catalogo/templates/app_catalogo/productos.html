@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load imagenes %}
 
 {% block titulo %}Productos{% endblock %}
 
@@ -118,22 +119,12 @@
                     <article class="card tarjeta-producto h-100">
 
                         <!-- Imagen del producto -->
-                        {% if producto.imagen %}
-
-                            <img
-                                class="card-img-top imagen-producto"
-                                src="{{ producto.imagen.url }}"
-                                alt="{{ producto.nombre }}"
-                            >
-
-                        {% else %}
-
-                            <div class="sin-imagen">
-                                <span>🐾</span>
-                                <small>Imagen no disponible</small>
-                            </div>
-
-                        {% endif %}
+                        <img
+                            class="card-img-top imagen-producto"
+                            src="{% imagen_de producto 'productos' %}"
+                            alt="{{ producto.nombre }}"
+                            loading="lazy"
+                        >
 
                         <!-- Información -->
                         <div class="card-body">
