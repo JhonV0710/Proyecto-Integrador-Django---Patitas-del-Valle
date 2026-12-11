@@ -1,4 +1,3 @@
-
 """
 Django settings for pr_patitas project.
 """
@@ -10,14 +9,24 @@ from dotenv import load_dotenv
 from django.core.exceptions import ImproperlyConfigured
 
 
-# Directorio raíz del proyecto
+# ==========================================================
+# DIRECTORIO RAÍZ DEL PROYECTO
+# ==========================================================
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# Cargar variables locales
+
+# ==========================================================
+# VARIABLES DE ENTORNO
+# ==========================================================
+
 load_dotenv(BASE_DIR / ".env")
 
 
-# Seguridad y entorno
+# ==========================================================
+# SEGURIDAD Y ENTORNO
+# ==========================================================
+
 SECRET_KEY = os.getenv("SECRET_KEY")
 
 if not SECRET_KEY:
@@ -25,13 +34,17 @@ if not SECRET_KEY:
         "No se encontró SECRET_KEY. Configure el archivo .env."
     )
 
-DEBUG = os.getenv("DEBUG", "True").lower() in {
+
+# Convierte el valor de DEBUG del archivo .env en booleano.
+DEBUG = os.getenv("DEBUG", "True").strip().lower() in {
     "true",
     "1",
     "yes",
     "on",
 }
 
+
+# Obtiene los dominios autorizados desde el archivo .env.
 ALLOWED_HOSTS = [
     host.strip()
     for host in os.getenv(
@@ -42,7 +55,10 @@ ALLOWED_HOSTS = [
 ]
 
 
-# Aplicaciones
+# ==========================================================
+# APLICACIONES
+# ==========================================================
+
 INSTALLED_APPS = [
     "jazzmin",
 
@@ -58,6 +74,11 @@ INSTALLED_APPS = [
     "app_pedidos",
     "app_agenda",
 ]
+
+
+# ==========================================================
+# CONFIGURACIÓN JAZZMIN
+# ==========================================================
 
 JAZZMIN_SETTINGS = {
     # Identidad de Patitas del Valle
@@ -92,7 +113,7 @@ JAZZMIN_SETTINGS = {
         "auth",
     ],
 
-    # Iconos para identificar los módulos
+    # Iconos
     "icons": {
         "app_catalogo.categoria": "fas fa-list",
         "app_catalogo.producto": "fas fa-box",
@@ -106,32 +127,35 @@ JAZZMIN_SETTINGS = {
         "auth.group": "fas fa-users",
     },
 
-    # Organización de los formularios
+    # Organización de formularios
     "changeform_format": "horizontal_tabs",
 }
 
 
 JAZZMIN_UI_TWEAKS = {
-    # Tema claro y limpio
+    # Tema claro
     "theme": "flatly",
     "default_theme_mode": "light",
 
-    # Acentos naranjas para relacionarlo con la marca
+    # Colores de la marca
     "accent": "accent-orange",
     "navbar": "navbar-dark navbar-orange",
     "brand_colour": "navbar-orange",
 
-    # Menú lateral oscuro con contraste
+    # Menú lateral
     "sidebar": "sidebar-dark-success",
 
-    # Mejoras de usabilidad
+    # Usabilidad
     "sidebar_nav_child_indent": True,
     "sidebar_nav_compact_style": True,
     "actions_sticky_top": True,
 }
 
 
-# Middleware
+# ==========================================================
+# MIDDLEWARE
+# ==========================================================
+
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
@@ -143,18 +167,29 @@ MIDDLEWARE = [
 ]
 
 
-# Configuración principal
+# ==========================================================
+# CONFIGURACIÓN PRINCIPAL
+# ==========================================================
+
 ROOT_URLCONF = "pr_patitas.urls"
 
 WSGI_APPLICATION = "pr_patitas.wsgi.application"
 
 
-# Plantillas
+# ==========================================================
+# PLANTILLAS
+# ==========================================================
+
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-        "DIRS": [BASE_DIR / "templates"],
+
+        "DIRS": [
+            BASE_DIR / "templates"
+        ],
+
         "APP_DIRS": True,
+
         "OPTIONS": {
             "context_processors": [
                 "django.template.context_processors.request",
@@ -169,7 +204,10 @@ TEMPLATES = [
 ]
 
 
-# Base de datos
+# ==========================================================
+# BASE DE DATOS
+# ==========================================================
+
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",
@@ -178,7 +216,10 @@ DATABASES = {
 }
 
 
-# Validación de contraseñas
+# ==========================================================
+# VALIDACIÓN DE CONTRASEÑAS
+# ==========================================================
+
 AUTH_PASSWORD_VALIDATORS = [
     {
         "NAME": (
@@ -207,7 +248,10 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 
-# Internacionalización
+# ==========================================================
+# INTERNACIONALIZACIÓN
+# ==========================================================
+
 LANGUAGE_CODE = "es-co"
 
 USE_THOUSAND_SEPARATOR = True
@@ -219,24 +263,38 @@ USE_I18N = True
 USE_TZ = True
 
 
-# Archivos estáticos
+# ==========================================================
+# ARCHIVOS ESTÁTICOS
+# ==========================================================
+
 STATIC_URL = "static/"
+
 STATICFILES_DIRS = [
     BASE_DIR / "static",
 ]
 
 
-# Archivos multimedia
+# ==========================================================
+# ARCHIVOS MULTIMEDIA
+# ==========================================================
+
 MEDIA_URL = "/media/"
+
 MEDIA_ROOT = BASE_DIR / "media"
 
 
-# Claves primarias predeterminadas
+# ==========================================================
+# CLAVES PRIMARIAS
+# ==========================================================
+
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
-# Configuración de autenticación y sesiones
+
+# ==========================================================
+# AUTENTICACIÓN Y SESIONES
+# ==========================================================
+
 LOGIN_URL = "/usuarios/login/"
 
 # Duración de la sesión: 7 días
 SESSION_COOKIE_AGE = 60 * 60 * 24 * 7
-

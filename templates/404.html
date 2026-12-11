@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Página no encontrada{% endblock %}
+
+{% block contenido %}
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <div class="card border-0 shadow-sm text-center">
+
+                <div class="card-body p-5">
+
+                    <div class="display-1 mb-3">
+                        🐕‍🦺
+                    </div>
+
+                    <h1 class="display-5 fw-bold">
+                        ¡Esta página se perdió paseando!
+                    </h1>
+
+                    <p class="lead text-muted mt-3">
+                        No encontramos lo que estás buscando.
+                        Puede que la dirección esté mal escrita
+                        o que el contenido ya no exista.
+                    </p>
+
+                    <div class="mt-4">
+
+                        <a
+                            href="{% url 'inicio' %}"
+                            class="btn btn-success"
+                        >
+                            <i class="bi bi-house"></i>
+                            Volver al inicio
+                        </a>
+
+                        <a
+                            href="{% url 'lista_productos' %}"
+                            class="btn btn-outline-secondary ms-2"
+                        >
+                            Explorar tienda
+                        </a>
+
+                    </div>
+
+                    <p class="small text-muted mt-4 mb-0">
+                        Patitas del Valle · Cali, Colombia
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
