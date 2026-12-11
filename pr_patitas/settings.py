@@ -5,6 +5,8 @@ Django settings for pr_patitas project.
 import os
 from pathlib import Path
 
+import dj_database_url
+
 from dotenv import load_dotenv
 from django.core.exceptions import ImproperlyConfigured
 
@@ -31,11 +33,12 @@ SECRET_KEY = os.getenv("SECRET_KEY")
 
 if not SECRET_KEY:
     raise ImproperlyConfigured(
-        "No se encontró SECRET_KEY. Configure el archivo .env."
+        "Falta SECRET_KEY. Configure esta variable "
+        "en el archivo .env o en el entorno del servidor."
     )
 
 
-# Convierte el valor de DEBUG del archivo .env en booleano.
+# Convierte DEBUG en un valor booleano.
 DEBUG = os.getenv("DEBUG", "True").strip().lower() in {
     "true",
     "1",
@@ -44,7 +47,7 @@ DEBUG = os.getenv("DEBUG", "True").strip().lower() in {
 }
 
 
-# Obtiene los dominios autorizados desde el archivo .env.
+# Dominios autorizados.
 ALLOWED_HOSTS = [
     host.strip()
     for host in os.getenv(
@@ -53,6 +56,47 @@ ALLOWED_HOSTS = [
     ).split(",")
     if host.strip()
 ]
+
+
+# Orígenes de confianza para formularios protegidos por CSRF.
+CSRF_TRUSTED_ORIGINS = [
+    origin.strip()
+    for origin in os.getenv(
+        "CSRF_TRUSTED_ORIGINS",
+        ""
+    ).split(",")
+    if origin.strip()
+]
+
+
+# Configuración automática del dominio de Render.
+RENDER_EXTERNAL_HOSTNAME = os.getenv(
+    "RENDER_EXTERNAL_HOSTNAME"
+)
+
+if RENDER_EXTERNAL_HOSTNAME:
+
+    # Agregar el dominio público a los hosts permitidos.
+    if RENDER_EXTERNAL_HOSTNAME not in ALLOWED_HOSTS:
+        ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
+
+    # Autorizar el origen HTTPS de Render.
+    origen_render = (
+        f"https://{RENDER_EXTERNAL_HOSTNAME}"
+    )
+
+    if origen_render not in CSRF_TRUSTED_ORIGINS:
+        CSRF_TRUSTED_ORIGINS.append(origen_render)
+
+    # Reconocer que las solicitudes originales utilizan HTTPS.
+    SECURE_PROXY_SSL_HEADER = (
+        "HTTP_X_FORWARDED_PROTO",
+        "https"
+    )
+
+    # Proteger las cookies en el sitio publicado.
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
 
 
 # ==========================================================
@@ -158,6 +202,10 @@ JAZZMIN_UI_TWEAKS = {
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+
+    # WhiteNoise debe ir inmediatamente después de SecurityMiddleware.
+    "whitenoise.middleware.WhiteNoiseMiddleware",
+
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -209,10 +257,11 @@ TEMPLATES = [
 # ==========================================================
 
 DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
-    }
+    "default": dj_database_url.config(
+        default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}",
+        conn_max_age=300,
+        conn_health_checks=True,
+    )
 }
 
 
@@ -281,6 +330,27 @@ STATICFILES_DIRS = [
 MEDIA_URL = "/media/"
 
 MEDIA_ROOT = BASE_DIR / "media"
+
+
+# Configuración de archivos estáticos para producción.
+if not DEBUG:
+
+    STATIC_ROOT = BASE_DIR / "staticfiles"
+
+    STORAGES = {
+        "default": {
+            "BACKEND": (
+                "django.core.files.storage.FileSystemStorage"
+            )
+        },
+
+        "staticfiles": {
+            "BACKEND": (
+                "whitenoise.storage."
+                "CompressedManifestStaticFilesStorage"
+            )
+        },
+    }
 
 
 # ==========================================================
