@@ -44,6 +44,8 @@ ALLOWED_HOSTS = [
 
 # Aplicaciones
 INSTALLED_APPS = [
+    "jazzmin",
+
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
@@ -56,6 +58,77 @@ INSTALLED_APPS = [
     "app_pedidos",
     "app_agenda",
 ]
+
+JAZZMIN_SETTINGS = {
+    # Identidad de Patitas del Valle
+    "site_title": "Patitas del Valle | Administración",
+    "site_header": "Patitas del Valle",
+    "site_brand": "Patitas del Valle",
+    "site_logo": "img/logo-patitas.png",
+    "welcome_sign": "Bienvenido al panel de gestión",
+    "copyright": "Patitas del Valle · Cali, Colombia",
+
+    # Navegación
+    "show_sidebar": True,
+    "navigation_expanded": True,
+    "show_ui_builder": True,
+    "show_theme_chooser": True,
+
+    # Búsqueda rápida de registros
+    "search_model": [
+        "app_catalogo.Producto",
+        "app_catalogo.Servicio",
+        "app_pedidos.Pedido",
+        "app_agenda.Cita",
+        "app_usuarios.Mascota",
+    ],
+
+    # Orden de los apartados del menú
+    "order_with_respect_to": [
+        "app_catalogo",
+        "app_pedidos",
+        "app_agenda",
+        "app_usuarios",
+        "auth",
+    ],
+
+    # Iconos para identificar los módulos
+    "icons": {
+        "app_catalogo.categoria": "fas fa-list",
+        "app_catalogo.producto": "fas fa-box",
+        "app_catalogo.servicio": "fas fa-paw",
+        "app_pedidos.pedido": "fas fa-shopping-cart",
+        "app_pedidos.detallepedido": "fas fa-receipt",
+        "app_agenda.cita": "fas fa-calendar-check",
+        "app_usuarios.perfil": "fas fa-id-card",
+        "app_usuarios.mascota": "fas fa-paw",
+        "auth.user": "fas fa-user",
+        "auth.group": "fas fa-users",
+    },
+
+    # Organización de los formularios
+    "changeform_format": "horizontal_tabs",
+}
+
+
+JAZZMIN_UI_TWEAKS = {
+    # Tema claro y limpio
+    "theme": "flatly",
+    "default_theme_mode": "light",
+
+    # Acentos naranjas para relacionarlo con la marca
+    "accent": "accent-orange",
+    "navbar": "navbar-dark navbar-orange",
+    "brand_colour": "navbar-orange",
+
+    # Menú lateral oscuro con contraste
+    "sidebar": "sidebar-dark-success",
+
+    # Mejoras de usabilidad
+    "sidebar_nav_child_indent": True,
+    "sidebar_nav_compact_style": True,
+    "actions_sticky_top": True,
+}
 
 
 # Middleware
