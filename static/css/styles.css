@@ -2814,3 +2814,178 @@ button:focus-visible {
     object-fit: cover;
     object-position: center;
 }
+
+/* =========================================
+   AJUSTE DEFINITIVO DE LA BARRA SUPERIOR
+   PATITAS DEL VALLE - DISEÑO MÓVIL
+   ========================================= */
+
+@media (max-width: 575.98px) {
+
+    /* Contenedor principal de la barra */
+    .app-layout .main-app > .topbar {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        align-items: center;
+
+        width: 100%;
+        min-height: 64px;
+
+        gap: 8px;
+        padding: 8px 10px;
+    }
+
+    /* Espacio reservado para el menú hamburguesa */
+    .app-layout .main-app > .topbar .topbar-izquierda {
+        display: flex;
+        flex: 0 0 40px;
+        align-items: center;
+
+        min-width: 40px;
+        gap: 0;
+    }
+
+    /* Botón del menú */
+    .app-layout .main-app > .topbar .boton-menu-movil {
+        display: inline-flex;
+        flex: 0 0 40px;
+
+        align-items: center;
+        justify-content: center;
+
+        width: 40px;
+        height: 40px;
+
+        padding: 0;
+        font-size: 1.25rem;
+    }
+
+    /* El texto decorativo no es necesario en el celular */
+    .app-layout .main-app > .topbar .topbar-marca {
+        display: none;
+    }
+
+    /* Contenedor de usuario y botones */
+    .app-layout .main-app > .topbar .topbar-derecha {
+        display: flex;
+        flex: 1 1 auto;
+
+        align-items: center;
+        justify-content: flex-end;
+
+        min-width: 0;
+        width: auto;
+
+        flex-wrap: nowrap;
+        gap: 6px;
+    }
+
+    /* Información del usuario conectado */
+    .app-layout .main-app > .topbar .usuario-topbar {
+        display: flex;
+        flex: 1 1 auto;
+        flex-direction: column;
+
+        min-width: 0;
+        max-width: clamp(68px, 26vw, 108px);
+
+        overflow: hidden;
+        text-align: left;
+    }
+
+    /* Nombre del usuario */
+    .app-layout .main-app > .topbar .usuario-topbar strong {
+        display: block;
+
+        max-width: 100%;
+        overflow: hidden;
+
+        font-size: 0.78rem;
+        line-height: 1.2;
+
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    /* Texto secundario */
+    .app-layout .main-app > .topbar .usuario-topbar small {
+        display: none;
+    }
+
+    /* Botón Mi cuenta */
+    .app-layout .main-app > .topbar .boton-cuenta {
+        display: inline-flex;
+        flex: 0 0 auto;
+
+        justify-content: center;
+        align-items: center;
+
+        min-height: 35px;
+        padding: 7px 9px;
+
+        font-size: 0.75rem;
+        line-height: 1.2;
+
+        white-space: nowrap;
+    }
+
+    /* Formulario de cierre de sesión */
+    .app-layout .main-app > .topbar .topbar-derecha form {
+        display: block;
+        flex: 0 0 auto;
+
+        margin: 0;
+    }
+
+    /* Botón Salir */
+    .app-layout .main-app > .topbar .boton-cerrar-sesion {
+        display: inline-flex;
+        flex: 0 0 auto;
+
+        justify-content: center;
+        align-items: center;
+
+        min-height: 35px;
+        padding: 7px 9px;
+
+        font-size: 0.75rem;
+        line-height: 1.2;
+
+        white-space: nowrap;
+    }
+
+}
+
+
+/* =========================================
+   AJUSTES PARA CELULARES MUY PEQUEÑOS
+   ========================================= */
+
+@media (max-width: 359.98px) {
+
+    .app-layout .main-app > .topbar {
+        gap: 6px;
+        padding: 8px;
+    }
+
+    .app-layout .main-app > .topbar .topbar-derecha {
+        gap: 5px;
+    }
+
+    .app-layout .main-app > .topbar .usuario-topbar {
+        max-width: clamp(58px, 23vw, 75px);
+    }
+
+    .app-layout .main-app > .topbar .usuario-topbar strong {
+        font-size: 0.72rem;
+    }
+
+    .app-layout .main-app > .topbar .boton-cuenta,
+    .app-layout .main-app > .topbar .boton-cerrar-sesion {
+        padding: 6px 7px;
+        font-size: 0.70rem;
+    }
+
+}
