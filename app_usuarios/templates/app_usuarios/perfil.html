@@ -98,19 +98,35 @@
 
                             <div class="list-group-item">
 
-                                <h3 class="h6 fw-bold mb-1">
-                                    {{ mascota.nombre }}
-                                </h3>
+                                <div class="d-flex justify-content-between
+                                            align-items-center flex-wrap gap-3">
 
-                                <p class="mb-0 text-muted">
-                                    {{ mascota.get_especie_display }}
+                                    <div>
 
-                                    {% if mascota.raza %}
-                                        · {{ mascota.raza }}
-                                    {% endif %}
+                                        <h3 class="h6 fw-bold mb-1">
+                                            {{ mascota.nombre }}
+                                        </h3>
 
-                                    · {{ mascota.edad_anios }} año(s)
-                                </p>
+                                        <p class="mb-0 text-muted">
+                                            {{ mascota.get_especie_display }}
+
+                                            {% if mascota.raza %}
+                                                · {{ mascota.raza }}
+                                            {% endif %}
+
+                                            · {{ mascota.edad_anios }} año(s)
+                                        </p>
+
+                                    </div>
+
+                                    <a
+                                        class="btn btn-outline-primary btn-sm"
+                                        href="{% url 'editar_mascota' mascota.pk %}"
+                                    >
+                                        Editar
+                                    </a>
+
+                                </div>
 
                             </div>
 
