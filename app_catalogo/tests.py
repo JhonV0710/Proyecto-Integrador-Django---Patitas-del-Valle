@@ -1,4 +1,8 @@
+from decimal import Decimal
+
 from django.contrib.auth import get_user_model
+from django.core.exceptions import ValidationError
+from django.db import IntegrityError, transaction
 from django.test import TestCase
 from django.urls import reverse
 
@@ -157,6 +161,167 @@ class CatalogoTests(TestCase):
         self.assertEqual(respuesta.status_code, 200)
         self.assertContains(respuesta, "Baño y corte")
         self.assertNotContains(respuesta, "Servicio suspendido")
+
+    # ======================================================
+    # VALIDACIONES DE PRECIOS
+    # ======================================================
+
+    def test_producto_rechaza_precio_negativo_en_validacion(self):
+        producto = Producto(
+            nombre="Producto negativo",
+            precio=Decimal("-10.00"),
+            categoria=self.alimentos,
+        )
+
+        with self.assertRaises(ValidationError):
+            producto.full_clean()
+
+    def test_servicio_rechaza_precio_negativo_en_validacion(self):
+        servicio = Servicio(
+            nombre="Servicio negativo",
+            tipo="PELUQUERIA",
+            precio=Decimal("-10.00"),
+        )
+
+        with self.assertRaises(ValidationError):
+            servicio.full_clean()
+
+    def test_base_datos_rechaza_producto_con_precio_negativo(self):
+        with self.assertRaises(IntegrityError):
+            with transaction.atomic():
+                Producto.objects.create(
+                    nombre="Producto negativo",
+                    precio=Decimal("-10.00"),
+                    categoria=self.alimentos,
+                )
+
+    def test_base_datos_rechaza_servicio_con_precio_negativo(self):
+        with self.assertRaises(IntegrityError):
+            with transaction.atomic():
+                Servicio.objects.create(
+                    nombre="Servicio negativo",
+                    tipo="PELUQUERIA",
+                    precio=Decimal("-10.00"),
+                )
+
+    def test_producto_permite_precio_cero(self):
+        producto = Producto.objects.create(
+            nombre="Producto gratuito",
+            precio=Decimal("0.00"),
+            categoria=self.alimentos,
+        )
+
+        self.assertEqual(
+            producto.precio,
+            Decimal("0.00"),
+        )
+
+    def test_servicio_permite_precio_cero(self):
+        servicio = Servicio.objects.create(
+            nombre="Servicio gratuito",
+            tipo="PELUQUERIA",
+            precio=Decimal("0.00"),
+        )
+
+        self.assertEqual(
+            servicio.precio,
+            Decimal("0.00"),
+        )
+
+
+class PreciosAdminTests(TestCase):
+    """Comprueba que Django Admin rechaza precios negativos."""
+
+    def setUp(self):
+        self.administrador = Usuario.objects.create_superuser(
+            username="administrador",
+            email="admin@correo.example",
+            password="ClaveSegura#2026",
+        )
+
+        self.categoria = Categoria.objects.create(
+            nombre="Accesorios",
+        )
+
+        self.producto = Producto.objects.create(
+            nombre="Collar para perro",
+            descripcion="Collar ajustable",
+            precio=Decimal("25000.00"),
+            stock=10,
+            categoria=self.categoria,
+        )
+
+        self.servicio = Servicio.objects.create(
+            nombre="Baño para mascotas",
+            tipo="PELUQUERIA",
+            descripcion="Servicio de baño",
+            precio=Decimal("50000.00"),
+            duracion_minutos=60,
+        )
+
+        self.client.force_login(self.administrador)
+
+    def test_admin_rechaza_producto_con_precio_negativo(self):
+        respuesta = self.client.post(
+            reverse(
+                "admin:app_catalogo_producto_change",
+                args=[self.producto.pk],
+            ),
+            {
+                "nombre": self.producto.nombre,
+                "descripcion": self.producto.descripcion,
+                "precio": "-100.00",
+                "stock": "10",
+                "categoria": str(self.categoria.pk),
+                "disponible": "on",
+                "_save": "Guardar",
+            },
+        )
+
+        self.assertEqual(respuesta.status_code, 200)
+
+        self.assertContains(
+            respuesta,
+            "El precio no puede ser negativo.",
+        )
+
+        self.producto.refresh_from_db()
+
+        self.assertEqual(
+            self.producto.precio,
+            Decimal("25000.00"),
+        )
+
+    def test_admin_rechaza_servicio_con_precio_negativo(self):
+        respuesta = self.client.post(
+            reverse(
+                "admin:app_catalogo_servicio_change",
+                args=[self.servicio.pk],
+            ),
+            {
+                "nombre": self.servicio.nombre,
+                "tipo": self.servicio.tipo,
+                "descripcion": self.servicio.descripcion,
+                "precio": "-100.00",
+                "duracion_minutos": "60",
+                "activo": "on",
+                "_save": "Guardar",
+            },
+        )
+
+        self.assertEqual(respuesta.status_code, 200)
+
+        self.assertContains(
+            respuesta,
+            "El precio no puede ser negativo.",
+        )
+
+        self.servicio.refresh_from_db()
+
+        self.assertEqual(
+            self.servicio.precio,
+            Decimal("50000.00"),
+        )
 
 
 class InicializarTests(TestCase):
