@@ -319,7 +319,7 @@ MEDIA_ROOT = BASE_DIR / "media"
 
 
 # ==========================================================
-# CONFIGURACIÓN DE ARCHIVOS ESTÁTICOS EN PRODUCCIÓN
+# ARCHIVOS ESTÁTICOS EN PRODUCCIÓN
 # ==========================================================
 
 if not DEBUG:
@@ -359,50 +359,26 @@ SESSION_COOKIE_AGE = 60 * 60 * 24 * 7
 
 
 # ==========================================================
-# ENVÍO DE CORREOS ELECTRÓNICOS
+# CORREO ELECTRÓNICO MEDIANTE BREVO
 # ==========================================================
 
 EMAIL_BACKEND = (
-    "django.core.mail.backends.smtp.EmailBackend"
+    "app_usuarios.email_backend.BrevoEmailBackend"
 )
 
-# Servidor SMTP de Gmail
-EMAIL_HOST = os.getenv(
-    "EMAIL_HOST",
-    "smtp.gmail.com"
-)
-
-# Puerto SMTP con STARTTLS
-EMAIL_PORT = int(
-    os.getenv("EMAIL_PORT", "587")
-)
-
-EMAIL_USE_TLS = (
-    os.getenv("EMAIL_USE_TLS", "True").strip().lower()
-    in {"true", "1", "yes", "on"}
-)
-
-EMAIL_USE_SSL = (
-    os.getenv("EMAIL_USE_SSL", "False").strip().lower()
-    in {"true", "1", "yes", "on"}
-)
-
-# Credenciales almacenadas en variables de entorno
-EMAIL_HOST_USER = os.getenv(
-    "EMAIL_HOST_USER",
+BREVO_API_KEY = os.getenv(
+    "BREVO_API_KEY",
     ""
-)
+).strip()
 
-EMAIL_HOST_PASSWORD = os.getenv(
-    "EMAIL_HOST_PASSWORD",
+BREVO_SENDER_EMAIL = os.getenv(
+    "BREVO_SENDER_EMAIL",
     ""
-)
+).strip()
 
-# Dirección que aparecerá como remitente
-DEFAULT_FROM_EMAIL = os.getenv(
-    "DEFAULT_FROM_EMAIL",
-    EMAIL_HOST_USER
-)
+BREVO_SENDER_NAME = os.getenv(
+    "BREVO_SENDER_NAME",
+    "Patitas del Valle"
+).strip()
 
-# Tiempo máximo de espera al conectar con SMTP
-EMAIL_TIMEOUT = 20
+DEFAULT_FROM_EMAIL = BREVO_SENDER_EMAIL
