@@ -9,7 +9,9 @@
     <header class="d-flex justify-content-between align-items-start flex-wrap gap-3 mb-4">
 
         <div>
-            <span class="text-uppercase fw-bold small" style="color: #e87924; letter-spacing: 1.5px;">
+
+            <span class="text-uppercase fw-bold small"
+                  style="color: #e87924; letter-spacing: 1.5px;">
                 COMPROBANTE DE COMPRA
             </span>
 
@@ -21,6 +23,7 @@
                 Realizado el {{ pedido.creado_en|date:"d/m/Y" }}
                 a las {{ pedido.creado_en|date:"H:i" }}.
             </p>
+
         </div>
 
         <div>
@@ -63,7 +66,7 @@
 
     <div class="row g-4">
 
-        <!-- INFORMACIÓN DEL PEDIDO -->
+        <!-- INFORMACIÓN -->
         <div class="col-12 col-lg-5">
 
             <div class="card border-0 shadow-sm rounded-4">
@@ -75,19 +78,14 @@
                     </h2>
 
                     <div class="mb-3">
-
                         <small class="text-secondary d-block">
                             Número de pedido
                         </small>
 
-                        <strong>
-                            #{{ pedido.id }}
-                        </strong>
-
+                        <strong>#{{ pedido.id }}</strong>
                     </div>
 
                     <div class="mb-3">
-
                         <small class="text-secondary d-block">
                             Fecha de compra
                         </small>
@@ -95,11 +93,9 @@
                         <strong>
                             {{ pedido.creado_en|date:"d/m/Y H:i" }}
                         </strong>
-
                     </div>
 
                     <div class="mb-3">
-
                         <small class="text-secondary d-block">
                             Cliente
                         </small>
@@ -107,11 +103,9 @@
                         <strong>
                             {{ pedido.cliente.get_full_name|default:pedido.cliente.username }}
                         </strong>
-
                     </div>
 
                     <div class="mb-3">
-
                         <small class="text-secondary d-block">
                             Método de pago
                         </small>
@@ -119,33 +113,44 @@
                         <strong>
                             {{ pedido.get_metodo_pago_display }}
                         </strong>
-
                     </div>
 
-                    <div class="mb-3">
+                    {% if pedido.direccion_entrega %}
 
-                        <small class="text-secondary d-block">
-                            Dirección de entrega
-                        </small>
+                        <div class="mb-3">
+                            <small class="text-secondary d-block">
+                                Dirección de entrega
+                            </small>
 
-                        <strong>
-                            {{ pedido.direccion_entrega }}
-                        </strong>
+                            <strong>
+                                {{ pedido.direccion_entrega }}
+                            </strong>
+                        </div>
 
-                    </div>
+                    {% else %}
+
+                        <div class="mb-3">
+                            <small class="text-secondary d-block">
+                                Modalidad
+                            </small>
+
+                            <strong>
+                                Servicios agendados
+                            </strong>
+                        </div>
+
+                    {% endif %}
 
                     {% if pedido.notas %}
 
                         <div class="mb-3">
-
                             <small class="text-secondary d-block">
-                                Notas de entrega
+                                Notas
                             </small>
 
                             <strong>
                                 {{ pedido.notas }}
                             </strong>
-
                         </div>
 
                     {% endif %}
@@ -156,7 +161,7 @@
 
         </div>
 
-        <!-- PRODUCTOS DEL PEDIDO -->
+        <!-- PRODUCTOS Y SERVICIOS -->
         <div class="col-12 col-lg-7">
 
             <div class="card border-0 shadow-sm rounded-4">
@@ -164,7 +169,7 @@
                 <div class="card-body p-4">
 
                     <h2 class="h5 fw-bold mb-4">
-                        Productos comprados
+                        Productos y servicios
                     </h2>
 
                     <div class="table-responsive">
@@ -173,7 +178,8 @@
 
                             <thead class="table-light">
                                 <tr>
-                                    <th>Producto</th>
+                                    <th>Artículo</th>
+                                    <th>Detalle</th>
                                     <th>Cantidad</th>
                                     <th>Precio</th>
                                     <th>Subtotal</th>
@@ -188,6 +194,33 @@
 
                                         <td class="fw-semibold">
                                             {{ detalle.nombre_producto }}
+                                        </td>
+
+                                        <td>
+
+                                            {% if detalle.cita %}
+
+                                                <span class="badge bg-info text-dark">
+                                                    Servicio
+                                                </span>
+
+                                                <small class="d-block text-secondary mt-1">
+                                                    Mascota:
+                                                    {{ detalle.cita.mascota.nombre }}
+                                                </small>
+
+                                                <small class="d-block text-secondary">
+                                                    {{ detalle.cita.fecha_hora|date:"d/m/Y H:i" }}
+                                                </small>
+
+                                            {% else %}
+
+                                                <span class="badge bg-secondary">
+                                                    Producto
+                                                </span>
+
+                                            {% endif %}
+
                                         </td>
 
                                         <td>
@@ -211,13 +244,16 @@
                             <tfoot>
 
                                 <tr>
-                                    <th colspan="3" class="text-end">
+
+                                    <th colspan="4" class="text-end">
                                         Total del pedido
                                     </th>
 
-                                    <th class="fs-5 text-nowrap" style="color: #e87924;">
+                                    <th class="fs-5 text-nowrap"
+                                        style="color: #e87924;">
                                         ${{ pedido.total|floatformat:0 }}
                                     </th>
+
                                 </tr>
 
                             </tfoot>
@@ -227,8 +263,9 @@
                     </div>
 
                     <p class="small text-secondary mb-0">
-                        Los precios mostrados corresponden al momento
-                        en que se realizó esta compra.
+                        Los precios corresponden al momento en que se
+                        registró el pedido. Las citas conservan el precio
+                        acordado al momento de agendar.
                     </p>
 
                 </div>

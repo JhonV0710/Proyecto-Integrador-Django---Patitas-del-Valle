@@ -7,19 +7,22 @@
 <section class="container-fluid px-0">
 
     <header class="mb-4">
-        <span class="text-uppercase fw-bold small" style="color: #e87924; letter-spacing: 1.5px;">
+        <span class="text-uppercase fw-bold small"
+              style="color: #e87924; letter-spacing: 1.5px;">
             ÚLTIMO PASO
         </span>
 
         <h1 class="fw-bold mt-2 mb-2">Confirmar pedido</h1>
 
         <p class="text-secondary mb-0">
-            Verifica tus productos y completa los datos de entrega.
+            Verifica tus productos y servicios antes de finalizar.
         </p>
     </header>
 
     {% if errores %}
+
         <div class="alert alert-danger" role="alert">
+
             <strong>No pudimos procesar tu pedido:</strong>
 
             <ul class="mb-0 mt-2">
@@ -27,15 +30,18 @@
                     <li>{{ error }}</li>
                 {% endfor %}
             </ul>
+
         </div>
+
     {% endif %}
 
     <div class="row g-4">
 
-        <!-- RESUMEN DE LA COMPRA -->
+        <!-- RESUMEN -->
         <div class="col-12 col-lg-5">
 
             <div class="card border-0 shadow-sm rounded-4">
+
                 <div class="card-body p-4">
 
                     <h2 class="h5 fw-bold mb-4">
@@ -52,7 +58,7 @@
                                 </strong>
 
                                 <small class="text-secondary">
-                                    {{ item.cantidad }} unidad(es)
+                                    Producto · {{ item.cantidad }} unidad(es)
                                     × ${{ item.producto.precio|floatformat:0 }}
                                 </small>
                             </div>
@@ -64,6 +70,42 @@
                         </div>
 
                     {% endfor %}
+
+                    {% for item in items_servicios %}
+
+                        <div class="d-flex justify-content-between align-items-start gap-3 py-3 border-bottom">
+
+                            <div>
+                                <strong class="d-block">
+                                    {{ item.cita.servicio.nombre }}
+                                </strong>
+
+                                <small class="text-secondary d-block">
+                                    Servicio · {{ item.cita.mascota.nombre }}
+                                </small>
+
+                                <small class="text-secondary d-block">
+                                    {{ item.cita.fecha_hora|date:"d/m/Y H:i" }}
+                                </small>
+                            </div>
+
+                            <strong class="text-nowrap">
+                                ${{ item.cita.precio_servicio|floatformat:0 }}
+                            </strong>
+
+                        </div>
+
+                    {% endfor %}
+
+                    <div class="d-flex justify-content-between align-items-center pt-4">
+                        <span>Productos</span>
+                        <strong>${{ total_productos|floatformat:0 }}</strong>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center pt-2">
+                        <span>Servicios</span>
+                        <strong>${{ total_servicios|floatformat:0 }}</strong>
+                    </div>
 
                     <div class="d-flex justify-content-between align-items-center pt-4">
 
@@ -86,60 +128,81 @@
                     </a>
 
                 </div>
+
             </div>
 
             <div class="mt-3 p-3 rounded-4" style="background: #fff2e8;">
+
                 <strong class="d-block mb-1">
                     🐾 Compra en Patitas del Valle
                 </strong>
 
                 <small class="text-secondary">
-                    Revisaremos la disponibilidad de los productos antes
-                    de registrar definitivamente tu pedido.
+                    Los servicios conservan el precio acordado
+                    al momento de solicitar la cita.
                 </small>
+
             </div>
 
         </div>
 
-        <!-- FORMULARIO DE ENTREGA -->
+        <!-- DATOS DEL PEDIDO -->
         <div class="col-12 col-lg-7">
 
             <div class="card border-0 shadow-sm rounded-4">
+
                 <div class="card-body p-4">
 
                     <h2 class="h5 fw-bold mb-4">
-                        Datos de entrega
+                        Datos del pedido
                     </h2>
 
                     <form method="post" novalidate>
 
                         {% csrf_token %}
 
-                        <div class="mb-4">
+                        {% if items %}
 
-                            <label
-                                for="direccion_entrega"
-                                class="form-label fw-semibold"
-                            >
-                                Dirección de entrega
-                            </label>
+                            <div class="mb-4">
 
-                            <input
-                                type="text"
-                                class="form-control"
-                                id="direccion_entrega"
-                                name="direccion_entrega"
-                                maxlength="200"
-                                value="{{ datos.direccion_entrega }}"
-                                placeholder="Ej. Carrera 100 # 14-20, Cali"
-                                required
-                            >
+                                <label
+                                    for="direccion_entrega"
+                                    class="form-label fw-semibold"
+                                >
+                                    Dirección de entrega
+                                </label>
 
-                            <div class="form-text">
-                                Escribe la dirección donde deseas recibir tu pedido.
+                                <input
+                                    type="text"
+                                    class="form-control"
+                                    id="direccion_entrega"
+                                    name="direccion_entrega"
+                                    maxlength="200"
+                                    value="{{ datos.direccion_entrega }}"
+                                    placeholder="Ej. Carrera 100 # 14-20, Cali"
+                                    required
+                                >
+
+                                <div class="form-text">
+                                    Necesitamos la dirección para entregar tus productos.
+                                </div>
+
                             </div>
 
-                        </div>
+                        {% else %}
+
+                            <input
+                                type="hidden"
+                                name="direccion_entrega"
+                                value=""
+                            >
+
+                            <div class="alert alert-info">
+                                Este pedido contiene únicamente servicios agendados.
+                                No necesitas proporcionar una dirección de entrega.
+                            </div>
+
+                        {% endif %}
 
                         <div class="mb-4">
 
@@ -156,10 +219,6 @@
                                 name="metodo_pago"
                                 required
                             >
-
-                                <option value="">
-                                    Selecciona un método de pago
-                                </option>
 
                                 {% for codigo, nombre in metodos_pago %}
 
@@ -182,7 +241,7 @@
                                 for="notas"
                                 class="form-label fw-semibold"
                             >
-                                Notas para la entrega
+                                Notas
                                 <span class="text-secondary fw-normal">(opcional)</span>
                             </label>
 
@@ -192,7 +251,7 @@
                                 name="notas"
                                 rows="3"
                                 maxlength="200"
-                                placeholder="Indicaciones adicionales para la entrega..."
+                                placeholder="Indicaciones adicionales..."
                             >{{ datos.notas }}</textarea>
 
                         </div>
@@ -206,13 +265,14 @@
                         </button>
 
                         <p class="small text-secondary text-center mt-3 mb-0">
-                            Al confirmar, se registrará tu pedido y se actualizará
-                            el inventario.
+                            Al confirmar, se registrarán los productos
+                            y servicios incluidos en tu pedido.
                         </p>
 
                     </form>
 
                 </div>
+
             </div>
 
         </div>

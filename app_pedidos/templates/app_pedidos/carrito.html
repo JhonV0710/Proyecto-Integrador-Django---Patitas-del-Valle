@@ -10,18 +10,18 @@
     <header class="encabezado-carrito">
         <span class="etiqueta-seccion">TU COMPRA</span>
         <h1>Mi carrito</h1>
-        <p>Revisa los productos y las cantidades antes de continuar.</p>
+        <p>Revisa tus productos y los servicios que has agendado.</p>
     </header>
 
-    {% if items %}
+    {% if items or items_servicios %}
 
         <div class="carrito-contenido">
 
             <div class="carrito-listado">
 
                 <div class="carrito-listado-cabecera">
-                    <h2>Productos seleccionados</h2>
-                    <span>{{ carrito_cantidad }} unidad(es)</span>
+                    <h2>Artículos seleccionados</h2>
+                    <span>{{ carrito_cantidad }} artículo(s)</span>
                 </div>
 
                 <div class="tabla-carrito-contenedor">
@@ -30,7 +30,7 @@
 
                         <thead>
                             <tr>
-                                <th>Producto</th>
+                                <th>Artículo</th>
                                 <th>Precio</th>
                                 <th>Cantidad</th>
                                 <th>Subtotal</th>
@@ -64,7 +64,7 @@
                                                 </a>
 
                                                 <span class="carrito-producto-categoria">
-                                                    {{ item.producto.categoria.nombre }}
+                                                    Producto · {{ item.producto.categoria.nombre }}
                                                 </span>
 
                                             </div>
@@ -137,6 +137,78 @@
 
                             {% endfor %}
 
+                            {% for item in items_servicios %}
+
+                                <tr>
+
+                                    <td>
+                                        <div class="d-flex align-items-center gap-3">
+
+                                            <div class="carrito-vacio-icono">
+                                                🐾
+                                            </div>
+
+                                            <div>
+
+                                                <strong class="d-block">
+                                                    {{ item.cita.servicio.nombre }}
+                                                </strong>
+
+                                                <span class="carrito-producto-categoria">
+                                                    Servicio agendado
+                                                </span>
+
+                                                <span class="d-block small text-muted">
+                                                    Mascota: {{ item.cita.mascota.nombre }}
+                                                </span>
+
+                                                <span class="d-block small text-muted">
+                                                    Fecha:
+                                                    {{ item.cita.fecha_hora|date:"d/m/Y H:i" }}
+                                                </span>
+
+                                            </div>
+
+                                        </div>
+                                    </td>
+
+                                    <td>
+                                        ${{ item.cita.precio_servicio|floatformat:0 }}
+                                    </td>
+
+                                    <td>
+                                        1 servicio
+                                    </td>
+
+                                    <td class="carrito-subtotal">
+                                        ${{ item.subtotal|floatformat:0 }}
+                                    </td>
+
+                                    <td>
+
+                                        <form
+                                            method="post"
+                                            action="{% url 'quitar_cita_del_carrito' item.cita.id %}"
+                                            onsubmit="return confirm('¿Desea retirar este servicio? La cita de {{ item.cita.mascota.nombre }} también será cancelada.');"
+                                        >
+
+                                            {% csrf_token %}
+
+                                            <button
+                                                type="submit"
+                                                class="boton-quitar"
+                                            >
+                                                Quitar y cancelar cita
+                                            </button>
+
+                                        </form>
+
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
                         </tbody>
 
                     </table>
@@ -152,9 +224,17 @@
                         ← Seguir comprando
                     </a>
 
+                    <a
+                        href="{% url 'lista_servicios' %}"
+                        class="boton-seguir-comprando"
+                    >
+                        Explorar servicios
+                    </a>
+
                     <form
                         method="post"
                         action="{% url 'vaciar_carrito' %}"
+                        onsubmit="return confirm('¿Desea vaciar todo el carrito? Las citas de servicios incluidas también serán canceladas.');"
                     >
 
                         {% csrf_token %}
@@ -172,14 +252,23 @@
 
             </div>
 
-            <!-- RESUMEN -->
             <aside class="resumen-carrito">
 
                 <h2>Resumen de compra</h2>
 
                 <div class="resumen-carrito-fila">
-                    <span>Unidades</span>
+                    <span>Artículos</span>
                     <strong>{{ carrito_cantidad }}</strong>
+                </div>
+
+                <div class="resumen-carrito-fila">
+                    <span>Productos</span>
+                    <strong>${{ total_productos|floatformat:0 }}</strong>
+                </div>
+
+                <div class="resumen-carrito-fila">
+                    <span>Servicios</span>
+                    <strong>${{ total_servicios|floatformat:0 }}</strong>
                 </div>
 
                 <div class="resumen-carrito-total">
@@ -188,8 +277,9 @@
                 </div>
 
                 <p class="resumen-carrito-nota">
-                    El valor corresponde a los productos seleccionados.
-                    Los precios se consultan directamente desde nuestro catálogo.
+                    Los productos utilizan sus precios actuales
+                    de catálogo. Los servicios conservan el precio
+                    acordado al momento de agendar la cita.
                 </p>
 
                 <a
@@ -227,16 +317,27 @@
             <h2>Tu carrito está vacío</h2>
 
             <p>
-                Todavía no has agregado productos.
-                Explora nuestro catálogo y encuentra algo para tu mascota.
+                Todavía no has agregado productos ni servicios.
+                Explora nuestros productos o agenda una cita para tu mascota.
             </p>
 
-            <a
-                href="{% url 'lista_productos' %}"
-                class="boton-seguir-comprando"
-            >
-                Explorar productos
-            </a>
+            <div class="d-flex flex-wrap justify-content-center gap-2">
+
+                <a
+                    href="{% url 'lista_productos' %}"
+                    class="boton-seguir-comprando"
+                >
+                    Explorar productos
+                </a>
+
+                <a
+                    href="{% url 'lista_servicios' %}"
+                    class="boton-seguir-comprando"
+                >
+                    Ver servicios
+                </a>
+
+            </div>
 
         </div>
 

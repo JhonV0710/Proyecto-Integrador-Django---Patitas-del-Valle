@@ -9,6 +9,7 @@ from django.views.decorators.http import require_POST
 
 from app_catalogo.models import Servicio
 from app_usuarios.models import Mascota
+from app_pedidos import carrito as carrito_pedidos
 
 from .models import Cita
 
@@ -19,7 +20,7 @@ from .models import Cita
 
 HORA_APERTURA = 8
 HORA_CIERRE = 17
-DIA_CERRADO = 6  # Lunes = 0 ... Domingo = 6
+DIA_CERRADO = 6
 
 ANTICIPACION_MINIMA = 1
 INTERVALOS_PERMITIDOS = (0, 30)
@@ -30,22 +31,13 @@ INTERVALOS_PERMITIDOS = (0, 30)
 # ============================================================
 
 def validar_cita(servicio, mascota, fecha_texto):
-    """
-    Valida los datos necesarios para solicitar una cita.
-
-    Devuelve:
-        (fecha_hora, errores)
-
-    Si hay errores, fecha_hora será None.
-    """
+    """Valida los datos necesarios para solicitar una cita."""
 
     errores = []
 
-    # 1. Comprobar que se haya seleccionado una mascota.
     if mascota is None:
         errores.append("Seleccione una de sus mascotas.")
 
-    # 2. Convertir el texto del formulario a datetime.
     try:
         fecha_naive = datetime.strptime(
             fecha_texto,
@@ -56,13 +48,11 @@ def validar_cita(servicio, mascota, fecha_texto):
         errores.append("Indique una fecha y hora válidas.")
         return None, errores
 
-    # 3. Asignar la zona horaria configurada en Django.
     fecha_hora = timezone.make_aware(
         fecha_naive,
         timezone.get_current_timezone(),
     )
 
-    # 4. Validar anticipación mínima.
     anticipacion = timedelta(hours=ANTICIPACION_MINIMA)
 
     if fecha_hora < timezone.now() + anticipacion:
@@ -71,34 +61,28 @@ def validar_cita(servicio, mascota, fecha_texto):
             "una hora de anticipación."
         )
 
-    # 5. No permitir citas los domingos.
     if fecha_hora.weekday() == DIA_CERRADO:
         errores.append(
             "No atendemos los domingos. "
             "Elija un día de lunes a sábado."
         )
 
-    # 6. Validar horario.
     if not (HORA_APERTURA <= fecha_hora.hour < HORA_CIERRE):
         errores.append(
             "El horario de atención es de 8:00 a. m. "
             "a 5:00 p. m."
         )
 
-    # 7. Validar intervalos de 30 minutos.
     if fecha_hora.minute not in INTERVALOS_PERMITIDOS:
         errores.append(
             "Las citas se programan en punto o y media "
             "(por ejemplo, 9:00 o 9:30)."
         )
 
-    # 8. Comprobar que el servicio no tenga otra cita
-    # activa en la misma fecha y hora.
     if servicio is not None:
 
         cupo_ocupado = (
-            Cita.objects
-            .filter(
+            Cita.objects.filter(
                 servicio=servicio,
                 fecha_hora=fecha_hora,
             )
@@ -132,13 +116,10 @@ def agendar(request, servicio_id):
         activo=True,
     )
 
-    # Solo se consultan las mascotas pertenecientes al cliente.
     mascotas = Mascota.objects.filter(
         propietario=request.user
     )
 
-    # Evitar que alguien solicite una cita sin haber registrado
-    # previamente una mascota.
     if not mascotas.exists():
 
         messages.warning(
@@ -163,7 +144,9 @@ def agendar(request, servicio_id):
             "mascota": request.POST.get("mascota", ""),
             "fecha": request.POST.get("fecha", ""),
             "hora": request.POST.get("hora", ""),
-            "observaciones": request.POST.get("observaciones", "").strip(),
+            "observaciones": request.POST.get(
+                "observaciones", ""
+            ).strip(),
         }
 
         fecha_texto = (
@@ -172,19 +155,15 @@ def agendar(request, servicio_id):
             else ""
         )
 
-        # Validar longitud de las observaciones.
         if len(datos["observaciones"]) > 200:
             errores.append(
                 "Las observaciones no pueden superar "
                 "los 200 caracteres."
             )
 
-        # Buscar la mascota dentro de las mascotas del usuario.
-        # Así impedimos que se envíe el ID de una mascota ajena.
         mascota = None
 
         if datos["mascota"].isdigit():
-
             mascota = mascotas.filter(
                 id=int(datos["mascota"])
             ).first()
@@ -199,19 +178,37 @@ def agendar(request, servicio_id):
 
         if not errores:
 
-            Cita.objects.create(
+            cita = Cita.objects.create(
                 cliente=request.user,
                 mascota=mascota,
                 servicio=servicio,
                 fecha_hora=fecha_hora,
                 observaciones=datos["observaciones"],
+
+                # Guardar el precio acordado en esta cita.
+                precio_servicio=servicio.precio,
             )
 
-            messages.success(
+            # Incorporar la cita automáticamente al carrito.
+            agregada = carrito_pedidos.agregar_cita(
                 request,
-                "Su cita fue solicitada. "
-                "Le confirmaremos pronto.",
+                cita.id,
             )
+
+            if agregada:
+                messages.success(
+                    request,
+                    "Su cita fue solicitada correctamente. "
+                    "El servicio se agregó a su carrito para "
+                    "que pueda incluirlo en su pedido.",
+                )
+            else:
+                messages.warning(
+                    request,
+                    "La cita fue creada, pero no fue posible "
+                    "agregar el servicio al carrito. "
+                    "Consulte sus citas.",
+                )
 
             return redirect("mis_citas")
 
@@ -238,8 +235,7 @@ def agendar(request, servicio_id):
 def mis_citas(request):
 
     citas = (
-        Cita.objects
-        .filter(cliente=request.user)
+        Cita.objects.filter(cliente=request.user)
         .select_related("servicio", "mascota")
         .order_by("fecha_hora")
     )
@@ -264,20 +260,33 @@ def mis_citas(request):
 @require_POST
 def cancelar_cita(request, id):
 
-    # La cita debe pertenecer al usuario que inició sesión.
     cita = get_object_or_404(
         Cita,
         id=id,
         cliente=request.user,
     )
 
-    # Solo se pueden cancelar citas solicitadas o confirmadas.
+    if hasattr(cita, "detalle_pedido"):
+        messages.error(
+            request,
+            "Esta cita ya forma parte de un pedido y no "
+            "puede cancelarse desde esta sección.",
+        )
+
+        return redirect("mis_citas")
+
     if cita.estado in ("SOLICITADA", "CONFIRMADA"):
 
         cita.estado = "CANCELADA"
 
         cita.save(
             update_fields=["estado"]
+        )
+
+        # Retirar la cita del carrito de esta sesión.
+        carrito_pedidos.quitar_cita(
+            request,
+            cita.id,
         )
 
         messages.success(

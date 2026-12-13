@@ -1,5 +1,6 @@
 from django.conf import settings
 from django.db import models
+from django.db.models import Q
 
 from app_catalogo.models import Producto
 
@@ -23,7 +24,7 @@ class Pedido(models.Model):
     cliente = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.PROTECT,
-        related_name="pedidos"
+        related_name="pedidos",
     )
 
     creado_en = models.DateTimeField(auto_now_add=True)
@@ -31,26 +32,26 @@ class Pedido(models.Model):
     estado = models.CharField(
         max_length=10,
         choices=ESTADOS,
-        default="PENDIENTE"
+        default="PENDIENTE",
     )
 
     metodo_pago = models.CharField(
         max_length=15,
         choices=METODOS_PAGO,
-        default="CONTRAENTREGA"
+        default="CONTRAENTREGA",
     )
 
     direccion_entrega = models.CharField(max_length=200)
 
     notas = models.CharField(
         max_length=200,
-        blank=True
+        blank=True,
     )
 
     total = models.DecimalField(
         max_digits=12,
         decimal_places=2,
-        default=0
+        default=0,
     )
 
     class Meta:
@@ -61,27 +62,60 @@ class Pedido(models.Model):
 
 
 class DetallePedido(models.Model):
-    """Almacena los productos incluidos en cada pedido."""
+    """
+    Almacena un producto o una cita incluida en un pedido.
+
+    La base de datos impide que un detalle represente
+    simultáneamente un producto y una cita, o ninguno de ellos.
+    """
 
     pedido = models.ForeignKey(
         Pedido,
         on_delete=models.CASCADE,
-        related_name="detalles"
+        related_name="detalles",
     )
 
     producto = models.ForeignKey(
         Producto,
-        on_delete=models.PROTECT
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="detalles_pedido",
     )
 
-    nombre_producto = models.CharField(max_length=120)
+    # Cada cita puede incluirse como máximo una vez
+    # en un detalle de pedido.
+    cita = models.OneToOneField(
+        "app_agenda.Cita",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="detalle_pedido",
+    )
+
+    # Conservamos una copia del nombre al momento de la compra.
+    nombre_producto = models.CharField(
+        max_length=120,
+        verbose_name="Nombre del producto o servicio",
+    )
 
     precio_unitario = models.DecimalField(
         max_digits=10,
-        decimal_places=2
+        decimal_places=2,
     )
 
     cantidad = models.PositiveIntegerField()
+
+    class Meta:
+        constraints = [
+            models.CheckConstraint(
+                condition=(
+                    Q(producto__isnull=False, cita__isnull=True)
+                    | Q(producto__isnull=True, cita__isnull=False)
+                ),
+                name="detalle_pedido_un_solo_tipo",
+            ),
+        ]
 
     @property
     def subtotal(self):
