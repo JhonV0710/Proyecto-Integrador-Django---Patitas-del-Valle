@@ -218,7 +218,9 @@ def quitar_cita_del_carrito(request, id):
     with transaction.atomic():
 
         cita = get_object_or_404(
-            Cita.objects.select_for_update().select_related(
+            Cita.objects.select_for_update(
+                of=("self",)
+            ).select_related(
                 "servicio"
             ),
             id=id,
@@ -280,7 +282,7 @@ def vaciar_carrito(request):
         with transaction.atomic():
 
             citas_pendientes = (
-                Cita.objects.select_for_update()
+                Cita.objects
                 .filter(
                     id__in=citas_en_carrito,
                     cliente=request.user,
@@ -465,7 +467,9 @@ def confirmar_pedido(request):
                     # VALIDAR CITAS
                     citas = (
                         Cita.objects
-                        .select_for_update()
+                        .select_for_update(
+                            of=("self",)
+                        )
                         .filter(
                             id__in=ids_citas,
                             cliente=request.user,
