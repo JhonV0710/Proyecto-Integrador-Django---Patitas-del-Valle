@@ -16,13 +16,25 @@
 
         <div class="row g-4">
 
-            <!-- Información del usuario -->
+            <!-- Información personal del usuario -->
             <div class="col-md-5">
 
                 <div class="tarjeta-auth h-100 p-4">
 
-                    <div class="mb-3">
-                        <h2 class="h5 fw-bold">Información personal</h2>
+                    <div class="d-flex justify-content-between
+                                align-items-center flex-wrap gap-2 mb-3">
+
+                        <h2 class="h5 fw-bold mb-0">
+                            Información personal
+                        </h2>
+
+                        <a
+                            class="btn boton-principal"
+                            href="{% url 'editar_perfil' %}"
+                        >
+                            Editar datos
+                        </a>
+
                     </div>
 
                     <p class="mb-2">

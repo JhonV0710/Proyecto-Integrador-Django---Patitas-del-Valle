@@ -74,9 +74,8 @@ class SolicitudVerificacionCorreo(models.Model):
     """
     Identifica una cuenta pendiente de verificar su correo.
 
-    La solicitud se elimina cuando el usuario verifica su correo.
-    Las solicitudes vencidas pueden utilizarse para limpiar cuentas
-    que nunca completaron el registro.
+    Las solicitudes vencidas pueden utilizarse para limpiar
+    cuentas que nunca completaron el registro.
     """
 
     usuario = models.OneToOneField(
@@ -108,6 +107,43 @@ class SolicitudVerificacionCorreo(models.Model):
 
     def __str__(self):
         return f"Verificación pendiente: {self.usuario.username}"
+
+
+class SolicitudCambioCorreo(models.Model):
+    """
+    Guarda temporalmente la nueva dirección de correo de un usuario.
+
+    El correo que ya está verificado no se reemplaza hasta que
+    el usuario abra el enlace de confirmación enviado a la dirección nueva.
+    """
+
+    usuario = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="solicitud_cambio_correo",
+        verbose_name="Usuario",
+    )
+
+    correo_nuevo = models.EmailField(
+        max_length=254,
+        verbose_name="Nuevo correo electrónico",
+    )
+
+    creado_en = models.DateTimeField(
+        auto_now_add=True,
+        verbose_name="Fecha de solicitud",
+    )
+
+    class Meta:
+        verbose_name = "Solicitud de cambio de correo"
+        verbose_name_plural = "Solicitudes de cambio de correo"
+        ordering = ("-creado_en",)
+
+    def __str__(self):
+        return (
+            f"Cambio de correo pendiente: {self.usuario.username} "
+            f"-> {self.correo_nuevo}"
+        )
 
 
 class IntentoRegistro(models.Model):

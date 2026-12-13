@@ -1,6 +1,6 @@
 from django.urls import path
 
-from . import views
+from . import perfil_views, views
 
 
 urlpatterns = [
@@ -15,5 +15,20 @@ urlpatterns = [
     ),
 
     path("perfil/", views.perfil, name="perfil"),
-    path("mascotas/nueva/", views.nueva_mascota, name="nueva_mascota"),
+    path(
+        "perfil/editar/",
+        perfil_views.editar_perfil,
+        name="editar_perfil",
+    ),
+    path(
+        "perfil/confirmar-correo/<str:token>/",
+        perfil_views.confirmar_cambio_correo,
+        name="confirmar_cambio_correo",
+    ),
+
+    path(
+        "mascotas/nueva/",
+        views.nueva_mascota,
+        name="nueva_mascota",
+    ),
 ]

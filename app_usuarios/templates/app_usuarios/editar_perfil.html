@@ -1,0 +1,222 @@
+{% extends "base.html" %}
+
+{% block titulo %}Editar datos personales{% endblock %}
+
+{% block contenido %}
+
+<section class="py-4 py-lg-5">
+    <div class="container">
+
+        <div class="row justify-content-center">
+
+            <div class="col-12 col-lg-8 col-xl-7">
+
+                <div class="tarjeta-auth p-4 p-md-5">
+
+                    <div class="mb-4">
+                        <h1 class="h3 fw-bold">
+                            Editar datos personales
+                        </h1>
+
+                        <p class="text-muted mb-0">
+                            Actualiza la información de tu cuenta.
+                        </p>
+                    </div>
+
+                    {% if errores %}
+                        <div class="alert alert-danger" role="alert">
+                            <p class="fw-bold mb-2">
+                                Revisa la siguiente información:
+                            </p>
+
+                            <ul class="mb-0">
+                                {% for error in errores %}
+                                    <li>{{ error }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    {% endif %}
+
+                    {% if solicitud_cambio_correo %}
+                        <div class="alert alert-info" role="status">
+                            <p class="fw-bold mb-2">
+                                Tienes un cambio de correo pendiente.
+                            </p>
+
+                            <p class="mb-2">
+                                Nueva dirección solicitada:
+                                <strong>
+                                    {{ solicitud_cambio_correo.correo_nuevo }}
+                                </strong>
+                            </p>
+
+                            <p class="mb-0">
+                                Tu correo actual sigue siendo
+                                <strong>{{ correo_actual }}</strong>
+                                hasta que confirmes el enlace enviado
+                                a la dirección nueva. Puedes volver a
+                                solicitar el envío del enlace al guardar.
+                            </p>
+                        </div>
+                    {% endif %}
+
+                    <form method="post" novalidate>
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+                            <label
+                                for="id_first_name"
+                                class="form-label fw-semibold"
+                            >
+                                Nombre
+                            </label>
+
+                            <input
+                                type="text"
+                                class="form-control"
+                                id="id_first_name"
+                                name="first_name"
+                                value="{{ datos.first_name }}"
+                                maxlength="150"
+                                autocomplete="given-name"
+                                required
+                            >
+                        </div>
+
+                        <div class="mb-3">
+                            <label
+                                for="id_last_name"
+                                class="form-label fw-semibold"
+                            >
+                                Apellido
+                            </label>
+
+                            <input
+                                type="text"
+                                class="form-control"
+                                id="id_last_name"
+                                name="last_name"
+                                value="{{ datos.last_name }}"
+                                maxlength="150"
+                                autocomplete="family-name"
+                            >
+                        </div>
+
+                        <div class="mb-3">
+                            <label
+                                for="id_email"
+                                class="form-label fw-semibold"
+                            >
+                                Correo electrónico
+                            </label>
+
+                            <input
+                                type="email"
+                                class="form-control"
+                                id="id_email"
+                                name="email"
+                                value="{{ datos.email }}"
+                                maxlength="254"
+                                autocomplete="email"
+                                required
+                            >
+
+                            <div class="form-text">
+                                El correo nuevo se aplicará cuando
+                                confirmes el enlace enviado a esa dirección.
+                                Mientras tanto conservarás el correo actual.
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label
+                                for="id_telefono"
+                                class="form-label fw-semibold"
+                            >
+                                Teléfono
+                            </label>
+
+                            <input
+                                type="tel"
+                                class="form-control"
+                                id="id_telefono"
+                                name="telefono"
+                                value="{{ datos.telefono }}"
+                                maxlength="15"
+                                inputmode="numeric"
+                                autocomplete="tel"
+                            >
+
+                            <div class="form-text">
+                                Introduce solamente números.
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label
+                                for="id_direccion"
+                                class="form-label fw-semibold"
+                            >
+                                Dirección
+                            </label>
+
+                            <input
+                                type="text"
+                                class="form-control"
+                                id="id_direccion"
+                                name="direccion"
+                                value="{{ datos.direccion }}"
+                                maxlength="200"
+                                autocomplete="street-address"
+                            >
+                        </div>
+
+                        <div class="mb-4">
+                            <label
+                                for="id_barrio"
+                                class="form-label fw-semibold"
+                            >
+                                Barrio
+                            </label>
+
+                            <input
+                                type="text"
+                                class="form-control"
+                                id="id_barrio"
+                                name="barrio"
+                                value="{{ datos.barrio }}"
+                                maxlength="80"
+                                autocomplete="address-level3"
+                            >
+                        </div>
+
+                        <div class="d-flex flex-wrap gap-2">
+
+                            <button
+                                type="submit"
+                                class="btn boton-principal"
+                            >
+                                Guardar cambios
+                            </button>
+
+                            <a
+                                href="{% url 'perfil' %}"
+                                class="btn btn-outline-secondary"
+                            >
+                                Cancelar
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}
