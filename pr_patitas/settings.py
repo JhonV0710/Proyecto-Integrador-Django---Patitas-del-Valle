@@ -38,7 +38,6 @@ if not SECRET_KEY:
     )
 
 
-# Convierte DEBUG en un valor booleano.
 DEBUG = os.getenv("DEBUG", "True").strip().lower() in {
     "true",
     "1",
@@ -47,7 +46,6 @@ DEBUG = os.getenv("DEBUG", "True").strip().lower() in {
 }
 
 
-# Dominios autorizados.
 ALLOWED_HOSTS = [
     host.strip()
     for host in os.getenv(
@@ -58,7 +56,6 @@ ALLOWED_HOSTS = [
 ]
 
 
-# Orígenes de confianza para formularios protegidos por CSRF.
 CSRF_TRUSTED_ORIGINS = [
     origin.strip()
     for origin in os.getenv(
@@ -69,18 +66,19 @@ CSRF_TRUSTED_ORIGINS = [
 ]
 
 
-# Configuración automática del dominio de Render.
+# ==========================================================
+# CONFIGURACIÓN AUTOMÁTICA DE RENDER
+# ==========================================================
+
 RENDER_EXTERNAL_HOSTNAME = os.getenv(
     "RENDER_EXTERNAL_HOSTNAME"
 )
 
 if RENDER_EXTERNAL_HOSTNAME:
 
-    # Agregar el dominio público a los hosts permitidos.
     if RENDER_EXTERNAL_HOSTNAME not in ALLOWED_HOSTS:
         ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
 
-    # Autorizar el origen HTTPS de Render.
     origen_render = (
         f"https://{RENDER_EXTERNAL_HOSTNAME}"
     )
@@ -88,13 +86,11 @@ if RENDER_EXTERNAL_HOSTNAME:
     if origen_render not in CSRF_TRUSTED_ORIGINS:
         CSRF_TRUSTED_ORIGINS.append(origen_render)
 
-    # Reconocer que las solicitudes originales utilizan HTTPS.
     SECURE_PROXY_SSL_HEADER = (
         "HTTP_X_FORWARDED_PROTO",
         "https"
     )
 
-    # Proteger las cookies en el sitio publicado.
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
 
@@ -125,7 +121,6 @@ INSTALLED_APPS = [
 # ==========================================================
 
 JAZZMIN_SETTINGS = {
-    # Identidad de Patitas del Valle
     "site_title": "Patitas del Valle | Administración",
     "site_header": "Patitas del Valle",
     "site_brand": "Patitas del Valle",
@@ -133,13 +128,11 @@ JAZZMIN_SETTINGS = {
     "welcome_sign": "Bienvenido al panel de gestión",
     "copyright": "Patitas del Valle · Cali, Colombia",
 
-    # Navegación
     "show_sidebar": True,
     "navigation_expanded": True,
     "show_ui_builder": True,
     "show_theme_chooser": True,
 
-    # Búsqueda rápida de registros
     "search_model": [
         "app_catalogo.Producto",
         "app_catalogo.Servicio",
@@ -148,7 +141,6 @@ JAZZMIN_SETTINGS = {
         "app_usuarios.Mascota",
     ],
 
-    # Orden de los apartados del menú
     "order_with_respect_to": [
         "app_catalogo",
         "app_pedidos",
@@ -157,7 +149,6 @@ JAZZMIN_SETTINGS = {
         "auth",
     ],
 
-    # Iconos
     "icons": {
         "app_catalogo.categoria": "fas fa-list",
         "app_catalogo.producto": "fas fa-box",
@@ -171,25 +162,20 @@ JAZZMIN_SETTINGS = {
         "auth.group": "fas fa-users",
     },
 
-    # Organización de formularios
     "changeform_format": "horizontal_tabs",
 }
 
 
 JAZZMIN_UI_TWEAKS = {
-    # Tema claro
     "theme": "flatly",
     "default_theme_mode": "light",
 
-    # Colores de la marca
     "accent": "accent-orange",
     "navbar": "navbar-dark navbar-orange",
     "brand_colour": "navbar-orange",
 
-    # Menú lateral
     "sidebar": "sidebar-dark-success",
 
-    # Usabilidad
     "sidebar_nav_child_indent": True,
     "sidebar_nav_compact_style": True,
     "actions_sticky_top": True,
@@ -203,7 +189,6 @@ JAZZMIN_UI_TWEAKS = {
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
 
-    # WhiteNoise debe ir inmediatamente después de SecurityMiddleware.
     "whitenoise.middleware.WhiteNoiseMiddleware",
 
     "django.contrib.sessions.middleware.SessionMiddleware",
@@ -244,7 +229,6 @@ TEMPLATES = [
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
 
-                # Información del carrito en todas las plantillas
                 "app_pedidos.context_processors.datos_carrito",
             ],
         },
@@ -334,7 +318,10 @@ MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
 
 
-# Configuración de archivos estáticos para producción.
+# ==========================================================
+# CONFIGURACIÓN DE ARCHIVOS ESTÁTICOS EN PRODUCCIÓN
+# ==========================================================
+
 if not DEBUG:
 
     STATIC_ROOT = BASE_DIR / "staticfiles"
@@ -368,5 +355,54 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 LOGIN_URL = "/usuarios/login/"
 
-# Duración de la sesión: 7 días
 SESSION_COOKIE_AGE = 60 * 60 * 24 * 7
+
+
+# ==========================================================
+# ENVÍO DE CORREOS ELECTRÓNICOS
+# ==========================================================
+
+EMAIL_BACKEND = (
+    "django.core.mail.backends.smtp.EmailBackend"
+)
+
+# Servidor SMTP de Gmail
+EMAIL_HOST = os.getenv(
+    "EMAIL_HOST",
+    "smtp.gmail.com"
+)
+
+# Puerto SMTP con STARTTLS
+EMAIL_PORT = int(
+    os.getenv("EMAIL_PORT", "587")
+)
+
+EMAIL_USE_TLS = (
+    os.getenv("EMAIL_USE_TLS", "True").strip().lower()
+    in {"true", "1", "yes", "on"}
+)
+
+EMAIL_USE_SSL = (
+    os.getenv("EMAIL_USE_SSL", "False").strip().lower()
+    in {"true", "1", "yes", "on"}
+)
+
+# Credenciales almacenadas en variables de entorno
+EMAIL_HOST_USER = os.getenv(
+    "EMAIL_HOST_USER",
+    ""
+)
+
+EMAIL_HOST_PASSWORD = os.getenv(
+    "EMAIL_HOST_PASSWORD",
+    ""
+)
+
+# Dirección que aparecerá como remitente
+DEFAULT_FROM_EMAIL = os.getenv(
+    "DEFAULT_FROM_EMAIL",
+    EMAIL_HOST_USER
+)
+
+# Tiempo máximo de espera al conectar con SMTP
+EMAIL_TIMEOUT = 20
