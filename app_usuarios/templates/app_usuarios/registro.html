@@ -1,3 +1,4 @@
+
 {% extends 'base.html' %}
 
 {% block titulo %}Crear cuenta{% endblock %}
@@ -97,6 +98,30 @@
                                     autocomplete="email"
                                     required
                                 >
+                            </div>
+
+                            <div class="col-12">
+                                <label
+                                    class="form-label"
+                                    for="email_confirmacion"
+                                >
+                                    Confirmar correo electrónico *
+                                </label>
+
+                                <input
+                                    class="form-control"
+                                    type="email"
+                                    id="email_confirmacion"
+                                    name="email_confirmacion"
+                                    value="{{ datos.email_confirmacion }}"
+                                    autocomplete="off"
+                                    required
+                                >
+
+                                <div class="form-text">
+                                    Escribe nuevamente tu correo para
+                                    comprobar que no haya errores.
+                                </div>
                             </div>
 
                             <div class="col-md-6">

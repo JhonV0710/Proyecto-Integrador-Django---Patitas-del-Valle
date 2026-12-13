@@ -1,3 +1,4 @@
+
 from django.contrib import messages
 from django.contrib.auth import (
     authenticate,
@@ -5,20 +6,18 @@ from django.contrib.auth import (
     login,
     logout,
 )
+from django.contrib.auth.decorators import login_required
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
 from django.core.validators import validate_email
 from django.db import IntegrityError, transaction
 from django.shortcuts import redirect, render
 from django.utils.http import url_has_allowed_host_and_scheme
-from django.views.decorators.http import require_POST
 from django.views.decorators.cache import never_cache
-from django.contrib.auth.decorators import login_required
+from django.views.decorators.http import require_POST
 
 from .models import Mascota, Perfil
 from .permisos import crear_roles
-
-from .models import Perfil
 
 
 Usuario = get_user_model()
@@ -34,7 +33,7 @@ CAMPOS_REGISTRO = (
 )
 
 
-def validar_registro(datos, password, password2):
+def validar_registro(datos, password, password2, correo_confirmacion):
     """Valida los datos del formulario de registro."""
 
     errores = []
@@ -45,7 +44,9 @@ def validar_registro(datos, password, password2):
     if not username:
         errores.append("El nombre de usuario es obligatorio.")
     elif len(username) > 150:
-        errores.append("El nombre de usuario no puede superar los 150 caracteres.")
+        errores.append(
+            "El nombre de usuario no puede superar los 150 caracteres."
+        )
     elif Usuario.objects.filter(username__iexact=username).exists():
         errores.append("Ese nombre de usuario ya está en uso.")
 
@@ -70,7 +71,15 @@ def validar_registro(datos, password, password2):
             errores.append("El correo electrónico no es válido.")
 
         if Usuario.objects.filter(email__iexact=correo).exists():
-            errores.append("Ya existe una cuenta con ese correo electrónico.")
+            errores.append(
+                "Ya existe una cuenta con ese correo electrónico."
+            )
+
+    # Confirmación del correo electrónico
+    if not correo_confirmacion:
+        errores.append("Debe confirmar el correo electrónico.")
+    elif correo and correo.casefold() != correo_confirmacion.casefold():
+        errores.append("Los correos electrónicos no coinciden.")
 
     # Teléfono
     telefono = datos["telefono"]
@@ -96,6 +105,7 @@ def validar_registro(datos, password, password2):
 
     return errores
 
+
 @never_cache
 def registro(request):
     """Registra un cliente y crea su perfil."""
@@ -112,10 +122,21 @@ def registro(request):
             for campo in CAMPOS_REGISTRO
         }
 
+        # Este dato solo se usa para validar el formulario.
+        # No se guarda como un campo adicional del usuario.
+        datos["email_confirmacion"] = request.POST.get(
+            "email_confirmacion", ""
+        ).strip()
+
         password = request.POST.get("password", "")
         password2 = request.POST.get("password2", "")
 
-        errores = validar_registro(datos, password, password2)
+        errores = validar_registro(
+            datos,
+            password,
+            password2,
+            datos["email_confirmacion"],
+        )
 
         if not errores:
             try:
@@ -136,7 +157,7 @@ def registro(request):
                         barrio=datos["barrio"],
                     )
 
-                    cliente, _=crear_roles()
+                    cliente, _ = crear_roles()
                     usuario.groups.add(cliente)
 
             except IntegrityError:
@@ -164,6 +185,7 @@ def registro(request):
             "datos": datos,
         },
     )
+
 
 @never_cache
 def iniciar_sesion(request):
@@ -222,6 +244,7 @@ def iniciar_sesion(request):
         },
     )
 
+
 @never_cache
 @login_required
 def perfil(request):
@@ -244,15 +267,14 @@ def perfil(request):
         {
             "perfil": perfil_cliente,
             "mascotas": mascotas,
-        }
+        },
     )
+
 
 @never_cache
 @login_required
 def nueva_mascota(request):
-    """
-    Permite al usuario autenticado registrar una mascota.
-    """
+    """Permite al usuario autenticado registrar una mascota."""
 
     errores = []
 
@@ -264,7 +286,6 @@ def nueva_mascota(request):
     }
 
     if request.method == "POST":
-
         datos = {
             campo: request.POST.get(campo, "").strip()
             for campo in (
@@ -318,7 +339,6 @@ def nueva_mascota(request):
 
         # Registrar mascota si no existen errores
         if not errores:
-
             Mascota.objects.create(
                 propietario=request.user,
                 nombre=datos["nombre"],
@@ -329,7 +349,7 @@ def nueva_mascota(request):
 
             messages.success(
                 request,
-                f"{datos['nombre']} fue registrado(a) correctamente."
+                f"{datos['nombre']} fue registrado(a) correctamente.",
             )
 
             return redirect("perfil")
@@ -341,8 +361,9 @@ def nueva_mascota(request):
             "errores": errores,
             "datos": datos,
             "especies": Mascota.ESPECIES,
-        }
+        },
     )
+
 
 @require_POST
 def cerrar_sesion(request):

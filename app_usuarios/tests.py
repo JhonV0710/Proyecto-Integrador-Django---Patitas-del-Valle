@@ -1,3 +1,4 @@
+
 from django.contrib.auth import get_user_model
 from django.test import TestCase
 from django.urls import reverse
@@ -19,6 +20,7 @@ DATOS_REGISTRO = {
     "last_name": "Gómez",
     "username": "laura",
     "email": "laura@correo.example",
+    "email_confirmacion": "laura@correo.example",
     "telefono": "3001234567",
     "direccion": "Calle 5 # 38-20",
     "barrio": "San Fernando",
@@ -42,6 +44,8 @@ class RegistroTests(TestCase):
 
         self.assertEqual(usuario.first_name, "Laura")
         self.assertEqual(usuario.last_name, "Gómez")
+        self.assertEqual(usuario.email, "laura@correo.example")
+
         self.assertTrue(
             Perfil.objects.filter(
                 usuario=usuario,
@@ -49,6 +53,7 @@ class RegistroTests(TestCase):
                 barrio="San Fernando",
             ).exists()
         )
+
         self.assertTrue(
             usuario.groups.filter(name=ROL_CLIENTE).exists()
         )
@@ -57,16 +62,63 @@ class RegistroTests(TestCase):
         respuesta_perfil = self.client.get(reverse("perfil"))
         self.assertEqual(respuesta_perfil.status_code, 200)
 
+    def test_correos_distintos_no_crean_usuario(self):
+        datos = {
+            **DATOS_REGISTRO,
+            "email_confirmacion": "otro@correo.example",
+        }
+
+        respuesta = self.client.post(
+            reverse("registro"),
+            datos,
+        )
+
+        self.assertEqual(respuesta.status_code, 200)
+        self.assertContains(
+            respuesta,
+            "Los correos electrónicos no coinciden.",
+        )
+        self.assertFalse(
+            Usuario.objects.filter(username="laura").exists()
+        )
+        self.assertEqual(Perfil.objects.count(), 0)
+
+    def test_confirmacion_correo_obligatoria(self):
+        datos = {
+            **DATOS_REGISTRO,
+        }
+        datos.pop("email_confirmacion")
+
+        respuesta = self.client.post(
+            reverse("registro"),
+            datos,
+        )
+
+        self.assertEqual(respuesta.status_code, 200)
+        self.assertContains(
+            respuesta,
+            "Debe confirmar el correo electrónico.",
+        )
+        self.assertFalse(
+            Usuario.objects.filter(username="laura").exists()
+        )
+
     def test_contrasenas_distintas_no_crean_usuario(self):
         datos = {
             **DATOS_REGISTRO,
             "password2": "OtraClave#2026",
         }
 
-        respuesta = self.client.post(reverse("registro"), datos)
+        respuesta = self.client.post(
+            reverse("registro"),
+            datos,
+        )
 
         self.assertEqual(respuesta.status_code, 200)
-        self.assertContains(respuesta, "Las contraseñas no coinciden.")
+        self.assertContains(
+            respuesta,
+            "Las contraseñas no coinciden.",
+        )
         self.assertFalse(
             Usuario.objects.filter(username="laura").exists()
         )
@@ -99,7 +151,10 @@ class RegistroTests(TestCase):
             "email": "correo-sin-arroba",
         }
 
-        respuesta = self.client.post(reverse("registro"), datos)
+        respuesta = self.client.post(
+            reverse("registro"),
+            datos,
+        )
 
         self.assertEqual(respuesta.status_code, 200)
         self.assertContains(
@@ -137,7 +192,10 @@ class RegistroTests(TestCase):
             "first_name": "L",
         }
 
-        respuesta = self.client.post(reverse("registro"), datos)
+        respuesta = self.client.post(
+            reverse("registro"),
+            datos,
+        )
 
         self.assertEqual(respuesta.status_code, 200)
         self.assertContains(
@@ -155,7 +213,10 @@ class RegistroTests(TestCase):
             "password2": "12345678",
         }
 
-        respuesta = self.client.post(reverse("registro"), datos)
+        respuesta = self.client.post(
+            reverse("registro"),
+            datos,
+        )
 
         self.assertEqual(respuesta.status_code, 200)
         self.assertFalse(
